@@ -40,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* شريط علوي مشابه للصورة */
     .topbar {
       position: sticky;
       top: 0;
@@ -57,18 +56,30 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: var(--ink);
     }
     .top-actions {
       display: flex;
       gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .user-chip {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
     }
     .icon-btn {
       width: 40px;
@@ -93,39 +104,38 @@
       z-index: 2;
     }
 
-    /* بطاقة البداية المستوحاة من الصورة */
-    .hero-card {
+    .hero-card, .panel {
       background: var(--surface);
       border: var(--border);
       border-radius: 22px;
       box-shadow: var(--shadow);
       padding: 20px 18px;
-      text-align: center;
       margin-bottom: 18px;
     }
+    .hero-card { text-align: center; }
     .hero-card h1 {
       margin: 0 0 8px;
       font-size: 30px;
       font-weight: 900;
       line-height: 1.25;
-      color: var(--ink);
     }
     .hero-card p {
       margin: 0 auto 16px;
-      max-width: 620px;
+      max-width: 640px;
       color: var(--muted);
       font-size: 15px;
       font-weight: 700;
       line-height: 1.6;
     }
-    .hero-cta-row {
+    .hero-cta-row, .row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
+      align-items: center;
     }
+    .row.start { justify-content: flex-start; }
 
-    /* شبكة المربعات (الكاتيجوريز) */
     .cats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -150,7 +160,6 @@
       justify-content: center;
       min-height: 168px;
     }
-
     .cat-card::after {
       content: attr(data-bg);
       position: absolute;
@@ -161,19 +170,13 @@
       transform: rotate(-16deg);
       pointer-events: none;
     }
-
-    .cat-card:hover {
-      transform: translateY(-3px);
-      background: #fff9eb;
+    .cat-card:hover { transform: translateY(-3px); background: #fff9eb; }
+    .cat-card:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+    .cat-card.selected {
+      background: var(--gold-soft);
+      outline: 3px solid var(--accent-dark);
     }
-    .cat-card:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--ink);
-    }
-
-    .cat-card.is-locked {
-      background: #fefcf3;
-    }
+    .cat-card.is-done { opacity: 0.72; }
 
     .cat-icon {
       position: relative;
@@ -190,14 +193,12 @@
       border: var(--border);
       box-shadow: var(--shadow-sm);
     }
-
     .cat-title {
       position: relative;
       z-index: 1;
       font-size: 14px;
       font-weight: 900;
       line-height: 1.4;
-      color: var(--ink);
     }
 
     .badge {
@@ -213,22 +214,8 @@
     }
     .badge.free { background: var(--green-soft); color: #14532d; }
     .badge.lock { background: var(--gold-soft); color: #713f12; }
-
-    /* كرت تفعيل الكود */
-    .panel {
-      background: var(--surface);
-      border: var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .badge.done { background: #e5e7eb; color: #374151; }
+    .badge.pick { background: var(--accent); color: var(--ink); }
 
     input {
       background: var(--bg);
@@ -241,11 +228,8 @@
       flex: 1;
       min-width: 180px;
       outline: none;
-      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.06);
     }
-    input:focus {
-      background: #ffffff;
-    }
+    input:focus { background: #ffffff; }
 
     button {
       border: var(--border);
@@ -259,83 +243,50 @@
       box-shadow: var(--shadow);
       transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
-    button:hover {
-      background: var(--accent-dark);
-    }
-    button:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--ink);
-    }
-    button.sec {
-      background: var(--surface);
-      color: var(--ink);
-    }
-    button.sec:hover {
-      background: var(--bg);
-    }
-    button.gold {
-      background: var(--gold);
-      color: var(--ink);
-    }
+    button:hover { background: var(--accent-dark); }
+    button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+    button.sec { background: var(--surface); }
+    button.sec:hover { background: var(--bg); }
+    button.gold { background: var(--gold); }
+    button.green { background: var(--green); color: #052e16; }
 
-    /* صفحة اللعب + رسومات خلفية هادئة */
-    #gameView { display: none; position: relative; }
-    .game-bg-deco {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .deco-item {
-      position: absolute;
-      font-size: 64px;
-      opacity: 0.07;
-      animation: floaty 8s ease-in-out infinite alternate;
-    }
-    @keyframes floaty {
-      from { transform: translateY(0) rotate(-6deg); }
-      to { transform: translateY(-16px) rotate(6deg); }
-    }
-
-    .game-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .teams-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
+      margin-bottom: 14px;
+    }
+    .team-box {
+      background: var(--bg);
+      border: var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .team-box.active-turn {
+      background: var(--gold-soft);
+      outline: 3px solid var(--ink);
+    }
+    .team-name { font-size: 16px; font-weight: 900; }
+    .team-score { font-size: 26px; font-weight: 900; margin-top: 4px; }
+
+    .round-tabs {
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .game-title-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .game-title-box .cat-icon { margin: 0; width: 56px; height: 56px; font-size: 28px; }
-    .game-title-box h2 { margin: 0; font-size: 20px; font-weight: 900; }
-
-    .stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .stat-pill {
-      background: var(--bg);
-      border: 2px solid var(--ink);
-      box-shadow: var(--shadow-sm);
+    .round-pill {
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .msg {
-      min-height: 24px;
-      font-weight: 800;
-      margin-top: 10px;
-      font-size: 15px;
-      color: #92400e;
-    }
+    .round-pill.active { background: var(--accent); }
+    .round-pill.done { background: var(--green-soft); }
 
     .slots-grid {
       display: grid;
@@ -353,30 +304,62 @@
       justify-content: space-between;
       font-size: 15px;
       font-weight: 800;
-      transition: all 0.2s ease;
     }
-    .slot.revealed {
-      background: var(--green-soft);
-    }
+    .slot.revealed { background: var(--green-soft); }
     .slot .num {
       font-weight: 900;
-      color: var(--ink);
       background: var(--accent);
       border: 2px solid var(--ink);
       padding: 2px 9px;
       border-radius: 8px;
     }
     .slot.locked strong { color: var(--muted); letter-spacing: 2px; }
-    .muted { color: var(--muted); font-size: 13px; font-weight: 700; margin: 0 0 10px; }
 
+    .msg {
+      min-height: 24px;
+      font-weight: 800;
+      margin-top: 10px;
+      font-size: 15px;
+      color: #92400e;
+    }
+    .muted { color: var(--muted); font-size: 13px; font-weight: 700; margin: 0 0 10px; }
     code {
       background: var(--bg);
       border: 1.5px solid var(--ink);
       border-radius: 6px;
       padding: 1px 6px;
       font-weight: 800;
-      color: var(--ink);
     }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(23, 23, 23, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .winner-banner {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--gold-soft);
+      border: var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .winner-banner h2 { margin: 8px 0; font-size: 32px; font-weight: 900; }
   </style>
 </head>
 <body>
@@ -385,52 +368,79 @@
     <div class="topbar-inner">
       <div class="brand">👑 توب تن أرينا</div>
       <div class="top-actions">
+        <span class="user-chip" id="userStatusChip">زائر (غير مسجل)</span>
+        <button class="icon-btn" title="تسجيل الدخول" onclick="openAuthModal()">👤</button>
         <button class="icon-btn" title="القوائم" onclick="goMenu()">☰</button>
-        <button class="icon-btn" title="تفعيل الكود" onclick="document.getElementById('codeInput').focus()">🔑</button>
+        <button class="icon-btn" title="تفعيل / كود المالك" onclick="openPayModal()">🔑</button>
       </div>
     </div>
   </header>
 
-  <div class="game-bg-deco" id="bgDeco"></div>
-
   <div class="wrap">
-    <!-- الصفحة الرئيسية: مربعات الكاتيجوريز -->
+    <!-- الصفحة الرئيسية -->
     <div id="menuView">
       <div class="hero-card">
-        <h1>أفضل لعبة تحدي توب تن!</h1>
-        <p>تحدَّ عائلتك وأصدقاءك في حلبة توب تن.. اختر الفئة وخمّن أشهر 10 إجابات وفز باللقب.</p>
+        <h1>تحدي فريقين في توب تن!</h1>
+        <p>تصفّح الفئات بحرية، ثم اضغط «العب الآن» لتسجيل الدخول، تسمية الفريقين، واختيار <strong>3 فئات</strong> لجلسة اللعب. المركز #10 = 10 نقاط والمركز #1 = نقطة واحدة.</p>
         <div class="hero-cta-row">
-          <button onclick="openPack(0)">▶ العب الآن</button>
+          <button onclick="startTeamSetupFlow()">▶ العب الآن (فريقين)</button>
           <button class="sec" onclick="document.getElementById('catsGrid').scrollIntoView({ behavior: 'smooth' })">استعراض الفئات</button>
         </div>
+      </div>
+
+      <!-- إعداد الفريقين واختيار 3 فئات -->
+      <div class="panel" id="setupPanel" style="display:none;">
+        <h3 style="margin:0 0 8px; font-weight:900;">إعداد جلسة الفريقين (اختر 3 فئات)</h3>
+        <p class="muted">الحزم المجانية تُلعب مرة واحدة فقط لكل حساب. الحزم المقفلة تحتاج شراء جلسة لعبة واحدة (أو كود المالك).</p>
+        <div class="row" style="margin-bottom:12px;">
+          <input id="teamAInput" placeholder="اسم الفريق الأول (مثال: الصقور)" value="الفريق الأول" />
+          <input id="teamBInput" placeholder="اسم الفريق الثاني (مثال: النمور)" value="الفريق الثاني" />
+        </div>
+        <div class="row start">
+          <button class="green" id="startMatchBtn" onclick="startMatch()">ابدأ المباراة (0 / 3 فئات)</button>
+          <button class="sec" onclick="clearPickedPacks()">مسح الاختيار</button>
+          <button class="sec" onclick="openPayModal()">شراء / تفعيل جلسة</button>
+        </div>
+        <div class="msg" id="setupMsg"></div>
       </div>
 
       <div class="cats-grid" id="catsGrid"></div>
 
       <div class="panel">
-        <p class="muted">لتفعيل جميع الحزم المقفلة (كود التجربة: <code>ALL2026</code>)</p>
+        <p class="muted">إدارة الجلسة وكود المالك (مثال للتجربة: <code>OWNER-AZ-2026</code> — غيّره في الكود لسرّك الخاص)</p>
         <div class="row">
-          <input id="codeInput" placeholder="أدخل كود التفعيل..." />
-          <button class="gold" onclick="unlockCode()">تفعيل</button>
-          <button class="sec" onclick="relockAll()">إعادة القفل</button>
+          <input id="ownerCodeInput" placeholder="أدخل كود المالك أو رمز الجلسة..." />
+          <button class="gold" onclick="applyOwnerOrSessionCode()">تفعيل</button>
+          <button class="sec" onclick="logoutUser()">تسجيل خروج</button>
         </div>
         <div class="msg" id="menuMsg"></div>
       </div>
     </div>
 
-    <!-- صفحة اللعب والإجابات -->
-    <div id="gameView">
+    <!-- صفحة اللعب -->
+    <div id="gameView" style="display:none;">
       <div class="panel">
-        <div class="game-hero">
-          <div class="game-title-box">
-            <div class="cat-icon" id="gameIcon">🎯</div>
-            <div>
-              <h2 id="gameTitle">اسم الكاتيجوري</h2>
-              <span class="muted">خمّن 10 إجابات قبل ما تخلص المحاولات</span>
-            </div>
+        <div class="teams-bar">
+          <div class="team-box" id="teamABox">
+            <div class="team-name" id="teamALabel">الفريق الأول</div>
+            <div class="team-score" id="scoreA">0</div>
+          </div>
+          <div class="team-box" id="teamBBox">
+            <div class="team-name" id="teamBLabel">الفريق الثاني</div>
+            <div class="team-score" id="scoreB">0</div>
+          </div>
+        </div>
+
+        <div class="round-tabs" id="roundTabs"></div>
+
+        <div class="row start" style="justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0; font-size:21px; font-weight:900;" id="gameTitle">الفئة</h2>
+            <span class="muted">الدور الحالي: <strong id="turnLabel">-</strong></span>
           </div>
           <div class="row">
-            <button class="sec" onclick="resetRound()">جولة جديدة</button>
+            <button class="sec" onclick="switchTurn()">تبديل الدور</button>
+            <button class="sec" onclick="finishCurrentRoundNow()">إنهاء الفئة</button>
             <button class="sec" onclick="goMenu()">↩ القوائم</button>
           </div>
         </div>
@@ -439,13 +449,6 @@
           <input id="guessInput" placeholder="اكتب إجابتك هنا..." onkeydown="if(event.key==='Enter') submitGuess()" />
           <button onclick="submitGuess()">تخمين</button>
         </div>
-
-        <div class="stats">
-          <div class="stat-pill">النقاط: <strong id="score">0</strong></div>
-          <div class="stat-pill">الأخطاء: <strong id="strikes">0</strong> / 4</div>
-          <div class="stat-pill">المكشوف: <strong id="foundCount">0</strong> / 10</div>
-        </div>
-
         <div class="msg" id="gameMsg"></div>
       </div>
 
@@ -453,152 +456,421 @@
         <div class="slots-grid" id="slots"></div>
       </div>
     </div>
+
+    <!-- شاشة التتويج -->
+    <div id="winnerView" style="display:none;">
+      <div class="winner-banner">
+        <div style="font-size:46px;">🏆</div>
+        <div style="font-weight:900;">مبروك للفائز!</div>
+        <h2 id="winnerName">الفريق الفائز</h2>
+        <p class="muted" id="winnerScores"></p>
+      </div>
+      <div class="row">
+        <button onclick="goMenu()">العودة للقوائم</button>
+        <button class="sec" onclick="openPayModal()">شراء جلسة جديدة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تسجيل الدخول -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-weight:900;">تسجيل الدخول للبدء</h3>
+      <p class="muted">أدخل رقم الجوال والإيميل لربط الحزم المجانية (مرة واحدة) ورمز الجلسة عبر واتساب.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input id="authPhone" placeholder="رقم الجوال (مثال: 05XXXXXXXX)" />
+        <input id="authEmail" type="email" placeholder="البريد الإلكتروني" />
+        <div class="row">
+          <button onclick="submitLogin()">دخول ومتابعة</button>
+          <button class="sec" onclick="closeModal('authModal')">إغلاق</button>
+        </div>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </div>
+  </div>
+
+  <!-- مودال الدفع والرمز عبر واتساب -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-weight:900;">شراء جلسة لعبة واحدة</h3>
+      <p class="muted">الجلسة الواحدة تفتح لك اختيار 3 فئات. بعد الدفع اطلب رمزك الخاص على واتساب المربوط برقمك وإيميلك.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="gold" onclick="requestWhatsappSessionCode()">📲 إرسال طلب الرمز على واتساب</button>
+        <input id="sessionCodeInput" placeholder="أدخل رمز الجلسة المرسل لك..." />
+        <div class="row">
+          <button class="green" onclick="verifySessionCode()">تفعيل الجلسة</button>
+          <button class="sec" onclick="closeModal('payModal')">إغلاق</button>
+        </div>
+      </div>
+      <div class="msg" id="payMsg"></div>
+    </div>
   </div>
 
   <script>
+    // إعدادات الربط (استبدلها بسيرفرك عند التفعيل الحقيقي)
+    const API_BASE = 'https://YOUR-WORKER.workers.dev';
+    const WHATSAPP_OWNER = '9665XXXXXXXX'; // رقمك بصيغة دولية بدون +
+    const OWNER_SECRET_CODE = 'OWNER-AZ-2026'; // غيّره لكودك الخاص كمالك
+
     const PACKS = [
-      { id:'free1', title:'أشهر 10 أندية في العالم', icon:'⚽', deco:'🏟️', glow:'rgba(34,197,94,0.32)', locked:false, items:['ريال مدريد','برشلونة','مانشستر يونايتد','ليفربول','بايرن ميونخ','مانشستر سيتي','يوفنتوس','ميلان','أرسنال','باريس سان جيرمان'] },
-      { id:'free2', title:'أشهر 10 ألعاب فيديو', icon:'🎮', deco:'🕹️', glow:'rgba(168,85,247,0.34)', locked:false, items:['ماين كرافت','قراند','فيفا','فورتنايت','ببجي','روبلوكس','كول أوف ديوتي','تتريس','ماريو كارت','ريد ديد'] },
-      { id:'free3', title:'أشهر 10 أكلات شعبية سعودية', icon:'🍛', deco:'🍽️', glow:'rgba(245,158,11,0.32)', locked:false, items:['كبسة','مندي','جريش','قرصان','معصوب','مظبي','عريكة','سليق','مفطح','مرقوق'] },
-      { id:'free4', title:'أشهر 10 دول عربية', icon:'🌍', deco:'🧭', glow:'rgba(56,189,248,0.32)', locked:false, items:['السعودية','مصر','الإمارات','قطر','الكويت','البحرين','عمان','الأردن','المغرب','تونس'] },
-      { id:'free5', title:'أشهر 10 سيارات على الطرق', icon:'🚗', deco:'🏁', glow:'rgba(239,68,68,0.28)', locked:false, items:['تويوتا كامري','لاندكروزر','هيونداي سوناتا','نيسان باترول','فورد تورس','هوندا أكورد','لكزس','مازدا','شيفروليه تاهو','جي إم سي يوكن'] },
-      { id:'pro1', title:'الأفلام والمسلسلات', icon:'🎬', deco:'🍿', glow:'rgba(250,204,21,0.26)', locked:true, items:['بريكنق باد','قيم أوف ثرونز','لا كاسا دي بابيل','سكسشن','سترينجر ثينقز','إنسبشن','ذا دارك نايت','تيتانيك','أفاتار','جوكر'] },
-      { id:'pro2', title:'نجوم الكرة العالمية', icon:'🏆', deco:'⚽', glow:'rgba(250,204,21,0.26)', locked:true, items:['رونالدو','ميسي','مبابي','هالاند','بنزيما','صلاح','ليفاندوفسكي','نيمار','دي بروين','بيلينغهام'] },
-      { id:'pro3', title:'التقنية والإنترنت', icon:'💻', deco:'📱', glow:'rgba(250,204,21,0.26)', locked:true, items:['يوتيوب','تيك توك','إنستغرام','إكس','سناب شات','نتفليكس','سبوتيفاي','ديسكورد','جيميل','واتساب'] },
-      { id:'pro4', title:'المعالم العالمية', icon:'🗼', deco:'🗺️', glow:'rgba(250,204,21,0.26)', locked:true, items:['برج إيفل','برج خليفة','الأهرامات','سور الصين العظيم','الكولوسيوم','تاج محل','تمثال الحرية','ساعة بيغ بن','الكعبة المشرفة','البتراء'] },
-      { id:'pro5', title:'المشروبات والقهوة', icon:'☕', deco:'🧋', glow:'rgba(250,204,21,0.26)', locked:true, items:['قهوة سعودية','إسبريسو','لاتيه','كابتشينو','أمريكانو','ماتشا','شاي كرك','كورتادو','موكا','شاي أحمر'] },
-      { id:'pro6', title:'الفضاء والمجموعة الشمسية', icon:'🪐', deco:'🚀', glow:'rgba(250,204,21,0.26)', locked:true, items:['عطارد','الزهرة','الأرض','المريخ','المشتري','زحل','أورانوس','نبتون','الشمس','القمر'] },
-      { id:'pro7', title:'الرياضات الأولمبية والجماعية', icon:'🏅', deco:'🎾', glow:'rgba(250,204,21,0.26)', locked:true, items:['كرة القدم','كرة السلة','التنس','السباحة','الجري','الملاكمة','البادل','البولينغ','الكرة الطائرة','المبارزة'] },
-      { id:'pro8', title:'العلامات التجارية الفاخرة', icon:'💎', deco:'⌚', glow:'rgba(250,204,21,0.26)', locked:true, items:['رولكس','أوميغا','لويس فيتون','غوتشي','ديور','شانيل','أرماني','كارتير','بربري','بالنسياغا'] }
+      { id:'free1', title:'أشهر 10 أندية في العالم', icon:'⚽', deco:'🏟️', locked:false, items:['ريال مدريد','برشلونة','مانشستر يونايتد','ليفربول','بايرن ميونخ','مانشستر سيتي','يوفنتوس','ميلان','أرسنال','باريس سان جيرمان'] },
+      { id:'free2', title:'أشهر 10 ألعاب فيديو', icon:'🎮', deco:'🕹️', locked:false, items:['ماين كرافت','قراند','فيفا','فورتنايت','ببجي','روبلوكس','كول أوف ديوتي','تتريس','ماريو كارت','ريد ديد'] },
+      { id:'free3', title:'أشهر 10 أكلات شعبية سعودية', icon:'🍛', deco:'🍽️', locked:false, items:['كبسة','مندي','جريش','قرصان','معصوب','مظبي','عريكة','سليق','مفطح','مرقوق'] },
+      { id:'free4', title:'أشهر 10 دول عربية', icon:'🌍', deco:'🧭', locked:false, items:['السعودية','مصر','الإمارات','قطر','الكويت','البحرين','عمان','الأردن','المغرب','تونس'] },
+      { id:'free5', title:'أشهر 10 سيارات على الطرق', icon:'🚗', deco:'🏁', locked:false, items:['تويوتا كامري','لاندكروزر','هيونداي سوناتا','نيسان باترول','فورد تورس','هوندا أكورد','لكزس','مازدا','شيفروليه تاهو','جي إم سي يوكن'] },
+      { id:'pro1', title:'الأفلام والمسلسلات', icon:'🎬', deco:'🍿', locked:true, items:['بريكنق باد','قيم أوف ثرونز','لا كاسا دي بابيل','سكسشن','سترينجر ثينقز','إنسبشن','ذا دارك نايت','تيتانيك','أفاتار','جوكر'] },
+      { id:'pro2', title:'نجوم الكرة العالمية', icon:'🏆', deco:'⚽', locked:true, items:['رونالدو','ميسي','مبابي','هالاند','بنزيما','صلاح','ليفاندوفسكي','نيمار','دي بروين','بيلينغهام'] },
+      { id:'pro3', title:'التقنية والإنترنت', icon:'💻', deco:'📱', locked:true, items:['يوتيوب','تيك توك','إنستغرام','إكس','سناب شات','نتفليكس','سبوتيفاي','ديسكورد','جيميل','واتساب'] },
+      { id:'pro4', title:'المعالم العالمية', icon:'🗼', deco:'🗺️', locked:true, items:['برج إيفل','برج خليفة','الأهرامات','سور الصين العظيم','الكولوسيوم','تاج محل','تمثال الحرية','ساعة بيغ بن','الكعبة المشرفة','البتراء'] },
+      { id:'pro5', title:'المشروبات والقهوة', icon:'☕', deco:'🧋', locked:true, items:['قهوة سعودية','إسبريسو','لاتيه','كابتشينو','أمريكانو','ماتشا','شاي كرك','كورتادو','موكا','شاي أحمر'] },
+      { id:'pro6', title:'الفضاء والمجموعة الشمسية', icon:'🪐', deco:'🚀', locked:true, items:['عطارد','الزهرة','الأرض','المريخ','المشتري','زحل','أورانوس','نبتون','الشمس','القمر'] },
+      { id:'pro7', title:'الرياضات الأولمبية والجماعية', icon:'🏅', deco:'🎾', locked:true, items:['كرة القدم','كرة السلة','التنس','السباحة','الجري','الملاكمة','البادل','البولينغ','الكرة الطائرة','المبارزة'] },
+      { id:'pro8', title:'العلامات التجارية الفاخرة', icon:'💎', deco:'⌚', locked:true, items:['رولكس','أوميغا','لويس فيتون','غوتشي','ديور','شانيل','أرماني','كارتير','بربري','بالنسياغا'] }
     ];
 
-    let unlocked = JSON.parse(localStorage.getItem('top10_unlocked') || '[]');
-    let current = 0, found = new Set(), strikes = 0, score = 0;
+    let sessionUser = JSON.parse(localStorage.getItem('arena_user') || 'null');
+    let sessionCredits = Number(localStorage.getItem('arena_credits') || '0'); // عدد جلسات اللعب المدفوعة المتبقية
+    let isOwnerMode = localStorage.getItem('arena_owner') === '1';
+    let completedFree = new Set(JSON.parse(localStorage.getItem('arena_free_done') || '[]'));
 
-    function norm(s){ return s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/^ال/,'').trim(); }
-    function isUnlocked(p){ return !p.locked || unlocked.includes(p.id) || unlocked.includes('ALL2026'); }
+    let pickedIndices = [];
+    let matchState = null;
 
-    function renderMenu(){
-      const grid = document.getElementById('catsGrid');
-      grid.innerHTML = '';
-      PACKS.forEach((p, i) => {
-        const open = isUnlocked(p);
-        const card = document.createElement('div');
-        card.className = 'cat-card' + (open ? '' : ' is-locked');
-        card.setAttribute('data-bg', p.deco);
-        card.innerHTML = `
-          <span class="badge ${open ? 'free' : 'lock'}">${open ? 'مفتوح' : '🔒 مقفل'}</span>
-          <div class="cat-icon">${p.icon}</div>
-          <div class="cat-title">${p.title}</div>
-        `;
-        card.onclick = () => {
-          if (!open) {
-            document.getElementById('menuMsg').textContent = 'هذه الحزمة مقفلة 🔒 — أدخل كود ALL2026 بالأسفل لتفعيلها.';
-            return;
-          }
-          openPack(i);
-        };
-        grid.appendChild(card);
-      });
+    function norm(s) {
+      return (s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/^ال/, '').trim();
+    }
+    function normalizePhone(p) {
+      let d = (p || '').replace(/\D/g, '');
+      if (d.startsWith('05') && d.length === 10) d = '966' + d.slice(1);
+      if (d.startsWith('5') && d.length === 9) d = '966' + d;
+      return d;
     }
 
-    function renderBgDeco(pack){
-      const deco = document.getElementById('bgDeco');
-      const positions = [
-        { top:'12%', left:'6%', delay:'0s' },
-        { top:'20%', right:'8%', delay:'1s' },
-        { top:'52%', left:'4%', delay:'2s' },
-        { top:'68%', right:'6%', delay:'0.5s' },
-        { bottom:'8%', left:'28%', delay:'1.5s' },
-        { bottom:'10%', right:'26%', delay:'2.2s' }
-      ];
-      deco.innerHTML = positions.map((pos, idx) => {
-        const symbol = idx % 2 === 0 ? pack.icon : pack.deco;
-        const style = Object.entries(pos).map(([k,v]) => k === 'delay' ? `animation-delay:${v}` : `${k}:${v}`).join(';');
-        return `<div class="deco-item" style="${style}">${symbol}</div>`;
+    function updateUserChip() {
+      const chip = document.getElementById('userStatusChip');
+      if (!sessionUser) {
+        chip.textContent = isOwnerMode ? '👑 وضع المالك' : 'زائر (غير مسجل)';
+        return;
+      }
+      const modeText = isOwnerMode ? 'مالك ∞' : `جلسات: ${sessionCredits}`;
+      chip.textContent = `${sessionUser.phone} | ${modeText}`;
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    function openAuthModal() { openModal('authModal'); }
+    function openPayModal() {
+      if (!sessionUser) { openAuthModal(); return; }
+      openModal('payModal');
+    }
+
+    function submitLogin() {
+      const phone = normalizePhone(document.getElementById('authPhone').value);
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      if (phone.length < 11 || !email.includes('@')) {
+        document.getElementById('authMsg').textContent = 'أدخل رقم جوال صحيح وإيميل صحيح.';
+        return;
+      }
+      sessionUser = { phone, email };
+      localStorage.setItem('arena_user', JSON.stringify(sessionUser));
+      closeModal('authModal');
+      updateUserChip();
+      document.getElementById('setupPanel').style.display = 'block';
+      renderMenu();
+    }
+
+    function logoutUser() {
+      sessionUser = null;
+      isOwnerMode = false;
+      localStorage.removeItem('arena_user');
+      localStorage.removeItem('arena_owner');
+      updateUserChip();
+      document.getElementById('setupPanel').style.display = 'none';
+      document.getElementById('menuMsg').textContent = 'تم تسجيل الخروج.';
+      renderMenu();
+    }
+
+    function startTeamSetupFlow() {
+      if (!sessionUser && !isOwnerMode) {
+        openAuthModal();
+        return;
+      }
+      document.getElementById('setupPanel').style.display = 'block';
+      document.getElementById('setupPanel').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('setupMsg').textContent = 'اختر 3 فئات من الشبكة بالأسفل ثم اضغط ابدأ المباراة.';
+    }
+
+    function canSelectPack(pack) {
+      if (isOwnerMode) return true;
+      if (!pack.locked) return !completedFree.has(pack.id);
+      return sessionCredits > 0;
+    }
+
+    function togglePickPack(idx) {
+      if (!sessionUser && !isOwnerMode) {
+        openAuthModal();
+        return;
+      }
+      document.getElementById('setupPanel').style.display = 'block';
+      const pack = PACKS[idx];
+      if (!canSelectPack(pack)) {
+        if (!pack.locked && completedFree.has(pack.id)) {
+          document.getElementById('setupMsg').textContent = 'أنهيت هذه الفئة المجانية مسبقاً ولا يمكن إعادتها.';
+        } else {
+          openPayModal();
+        }
+        return;
+      }
+
+      const pos = pickedIndices.indexOf(idx);
+      if (pos !== -1) {
+        pickedIndices.splice(pos, 1);
+      } else {
+        if (pickedIndices.length >= 3) {
+          document.getElementById('setupMsg').textContent = 'يمكنك اختيار 3 فئات فقط في الجلسة الواحدة.';
+          return;
+        }
+        pickedIndices.push(idx);
+      }
+      updateSetupButton();
+      renderMenu();
+    }
+
+    function clearPickedPacks() {
+      pickedIndices = [];
+      updateSetupButton();
+      renderMenu();
+    }
+
+    function updateSetupButton() {
+      document.getElementById('startMatchBtn').textContent = `ابدأ المباراة (${pickedIndices.length} / 3 فئات)`;
+    }
+
+    function startMatch() {
+      if (pickedIndices.length !== 3) {
+        document.getElementById('setupMsg').textContent = 'لازم تختار 3 فئات بالضبط قبل بدء المباراة.';
+        return;
+      }
+      const needsPaidSession = pickedIndices.some(i => PACKS[i].locked);
+      if (!isOwnerMode && needsPaidSession) {
+        if (sessionCredits <= 0) {
+          openPayModal();
+          return;
+        }
+        sessionCredits -= 1;
+        localStorage.setItem('arena_credits', String(sessionCredits));
+        updateUserChip();
+      }
+
+      const teamA = (document.getElementById('teamAInput').value || 'الفريق الأول').trim();
+      const teamB = (document.getElementById('teamBInput').value || 'الفريق الثاني').trim();
+
+      matchState = {
+        teamA,
+        teamB,
+        scoreA: 0,
+        scoreB: 0,
+        turn: 'A',
+        roundIdx: 0,
+        rounds: pickedIndices.map(packIdx => ({
+          packIdx,
+          found: new Set(),
+          done: false
+        }))
+      };
+
+      document.getElementById('menuView').style.display = 'none';
+      document.getElementById('winnerView').style.display = 'none';
+      document.getElementById('gameView').style.display = 'block';
+      renderMatch();
+    }
+
+    function renderMatch() {
+      const r = matchState.rounds[matchState.roundIdx];
+      const pack = PACKS[r.packIdx];
+
+      document.getElementById('teamALabel').textContent = matchState.teamA;
+      document.getElementById('teamBLabel').textContent = matchState.teamB;
+      document.getElementById('scoreA').textContent = matchState.scoreA;
+      document.getElementById('scoreB').textContent = matchState.scoreB;
+
+      document.getElementById('teamABox').classList.toggle('active-turn', matchState.turn === 'A');
+      document.getElementById('teamBBox').classList.toggle('active-turn', matchState.turn === 'B');
+      document.getElementById('turnLabel').textContent = matchState.turn === 'A' ? matchState.teamA : matchState.teamB;
+      document.getElementById('gameTitle').textContent = `${pack.icon} ${pack.title}`;
+
+      const tabs = document.getElementById('roundTabs');
+      tabs.innerHTML = matchState.rounds.map((rd, i) => {
+        const p = PACKS[rd.packIdx];
+        const cls = i === matchState.roundIdx ? 'active' : (rd.done ? 'done' : '');
+        return `<button class="round-pill ${cls}" onclick="switchRound(${i})">الفئة ${i + 1}: ${p.title}</button>`;
+      }).join('');
+
+      const slots = document.getElementById('slots');
+      slots.innerHTML = pack.items.map((item, i) => {
+        const pts = i + 1; // المركز #10 = 10 نقاط، #1 = نقطة واحدة
+        const revealed = r.found.has(i);
+        return `
+          <div class="slot ${revealed ? 'revealed' : 'locked'}">
+            <span class="num">#${pts} (${pts}ن)</span>
+            <strong>${revealed ? item : '••••••'}</strong>
+          </div>
+        `;
       }).join('');
     }
 
-    function openPack(idx){
-      current = idx;
-      const p = PACKS[current];
-      document.getElementById('gameIcon').textContent = p.icon;
-      document.getElementById('gameTitle').textContent = p.title;
-      document.getElementById('menuView').style.display = 'none';
-      document.getElementById('gameView').style.display = 'block';
-      renderBgDeco(p);
-      resetRound();
-    }
-
-    function goMenu(){
-      document.getElementById('gameView').style.display = 'none';
-      document.getElementById('menuView').style.display = 'block';
-      document.getElementById('bgDeco').innerHTML = '';
-      document.getElementById('menuMsg').textContent = '';
-      renderMenu();
-    }
-
-    function resetRound(){
-      found = new Set();
-      strikes = 0;
+    function switchRound(i) {
+      matchState.roundIdx = i;
       document.getElementById('gameMsg').textContent = '';
-      document.getElementById('guessInput').value = '';
-      renderBoard();
+      renderMatch();
     }
 
-    function renderBoard(){
-      document.getElementById('score').textContent = score;
-      document.getElementById('strikes').textContent = strikes;
-      document.getElementById('foundCount').textContent = found.size;
-      const box = document.getElementById('slots');
-      const items = PACKS[current].items;
-      box.innerHTML = items.map((item, i) => `
-        <div class="slot ${found.has(i) ? 'revealed' : 'locked'}">
-          <span class="num">#${i+1}</span>
-          <strong>${found.has(i) ? item : '••••••'}</strong>
-        </div>
-      `).join('');
+    function switchTurn() {
+      matchState.turn = matchState.turn === 'A' ? 'B' : 'A';
+      renderMatch();
     }
 
-    function submitGuess(){
+    function submitGuess() {
       const inp = document.getElementById('guessInput');
       const g = norm(inp.value);
-      if (!g) return;
-      const items = PACKS[current].items;
-      const idx = items.findIndex((x, i) => !found.has(i) && (norm(x).includes(g) || g.includes(norm(x))));
+      if (!g || !matchState) return;
+
+      const r = matchState.rounds[matchState.roundIdx];
+      const pack = PACKS[r.packIdx];
+      const idx = pack.items.findIndex((x, i) => !r.found.has(i) && (norm(x).includes(g) || g.includes(norm(x))));
+
       if (idx !== -1) {
-        found.add(idx);
-        score += (10 - idx) * 10;
-        document.getElementById('gameMsg').textContent = 'صح! كشفت الإجابة #' + (idx + 1);
+        r.found.add(idx);
+        const pts = idx + 1; // #10 = 10 نقاط، #1 = نقطة
+        if (matchState.turn === 'A') matchState.scoreA += pts;
+        else matchState.scoreB += pts;
+        document.getElementById('gameMsg').textContent = `صح! ${matchState.turn === 'A' ? matchState.teamA : matchState.teamB} كشف #${pts} وأخذ ${pts} نقاط.`;
+        if (r.found.size === pack.items.length) finishCurrentRoundNow();
       } else {
-        strikes++;
-        document.getElementById('gameMsg').textContent = 'غلط! حاول مرة ثانية';
-        if (strikes >= 4) {
-          items.forEach((_, i) => found.add(i));
-          document.getElementById('gameMsg').textContent = 'انتهت المحاولات، تم كشف القائمة كاملة.';
-        }
+        document.getElementById('gameMsg').textContent = 'غلط! تم تحويل الدور للفريق الآخر.';
+        matchState.turn = matchState.turn === 'A' ? 'B' : 'A';
       }
+
       inp.value = '';
-      renderBoard();
+      renderMatch();
     }
 
-    function unlockCode(){
-      const code = document.getElementById('codeInput').value.trim().toUpperCase();
-      if (code === 'ALL2026') {
-        unlocked = ['ALL2026'];
-        localStorage.setItem('top10_unlocked', JSON.stringify(unlocked));
-        renderMenu();
-        document.getElementById('menuMsg').textContent = 'تم تفعيل جميع الحزم بنجاح!';
+    function finishCurrentRoundNow() {
+      const r = matchState.rounds[matchState.roundIdx];
+      const pack = PACKS[r.packIdx];
+      r.done = true;
+
+      if (!pack.locked && !isOwnerMode) {
+        completedFree.add(pack.id);
+        localStorage.setItem('arena_free_done', JSON.stringify([...completedFree]));
+      }
+
+      const nextUndone = matchState.rounds.findIndex(rd => !rd.done);
+      if (nextUndone !== -1) {
+        matchState.roundIdx = nextUndone;
+        document.getElementById('gameMsg').textContent = 'انتهت الفئة! انتقلنا للفئة التالية.';
+        renderMatch();
       } else {
-        document.getElementById('menuMsg').textContent = 'الكود غير صحيح، جرّب ALL2026';
+        showWinnerView();
       }
     }
 
-    function relockAll(){
-      unlocked = [];
-      localStorage.removeItem('top10_unlocked');
+    function showWinnerView() {
+      document.getElementById('gameView').style.display = 'none';
+      document.getElementById('winnerView').style.display = 'block';
+      let winner = 'تعادل بين الفريقين!';
+      if (matchState.scoreA > matchState.scoreB) winner = matchState.teamA;
+      else if (matchState.scoreB > matchState.scoreA) winner = matchState.teamB;
+
+      document.getElementById('winnerName').textContent = winner;
+      document.getElementById('winnerScores').textContent =
+        `${matchState.teamA}: ${matchState.scoreA} نقطة — ${matchState.teamB}: ${matchState.scoreB} نقطة`;
+      pickedIndices = [];
+      updateSetupButton();
+    }
+
+    function goMenu() {
+      document.getElementById('gameView').style.display = 'none';
+      document.getElementById('winnerView').style.display = 'none';
+      document.getElementById('menuView').style.display = 'block';
       renderMenu();
-      document.getElementById('menuMsg').textContent = 'تمت إعادة قفل الحزم الإضافية.';
+    }
+
+    function requestWhatsappSessionCode() {
+      if (!sessionUser) { openAuthModal(); return; }
+      const text = encodeURIComponent(
+        `طلب رمز جلسة لعبة واحدة (3 فئات) في توب تن أرينا.\nالجوال: ${sessionUser.phone}\nالإيميل: ${sessionUser.email}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_OWNER}?text=${text}`, '_blank');
+    }
+
+    async function verifySessionCode() {
+      const code = document.getElementById('sessionCodeInput').value.trim();
+      if (!code) return;
+      if (code === OWNER_SECRET_CODE) {
+        isOwnerMode = true;
+        localStorage.setItem('arena_owner', '1');
+        updateUserChip();
+        closeModal('payModal');
+        renderMenu();
+        return;
+      }
+      // تحقق عبر السيرفر (مطلوب للإنتاج لمنع مشاركة الرموز)
+      try {
+        const res = await fetch(`${API_BASE}/verify-session`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: sessionUser.phone, email: sessionUser.email, code })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          sessionCredits += 1;
+          localStorage.setItem('arena_credits', String(sessionCredits));
+          updateUserChip();
+          closeModal('payModal');
+          renderMenu();
+          return;
+        }
+      } catch (_) {}
+      document.getElementById('payMsg').textContent = 'الرمز غير صحيح أو غير مرتبط برقمك/إيميلك.';
+    }
+
+    function applyOwnerOrSessionCode() {
+      const code = document.getElementById('ownerCodeInput').value.trim();
+      if (code === OWNER_SECRET_CODE) {
+        isOwnerMode = true;
+        localStorage.setItem('arena_owner', '1');
+        updateUserChip();
+        document.getElementById('menuMsg').textContent = 'تم تفعيل وضع المالك بنجاح.';
+        renderMenu();
+      } else {
+        document.getElementById('menuMsg').textContent = 'كود المالك غير صحيح.';
+      }
+    }
+
+    function renderMenu() {
+      updateUserChip();
+      const grid = document.getElementById('catsGrid');
+      grid.innerHTML = '';
+      PACKS.forEach((p, i) => {
+        const isPicked = pickedIndices.includes(i);
+        const isDoneFree = !p.locked && completedFree.has(p.id) && !isOwnerMode;
+        let badgeText = p.locked ? '🔒 جلسة' : 'مجاني (مرة)';
+        let badgeCls = p.locked ? 'lock' : 'free';
+        if (isPicked) { badgeText = 'مختار'; badgeCls = 'pick'; }
+        else if (isDoneFree) { badgeText = 'مكتمل'; badgeCls = 'done'; }
+
+        const card = document.createElement('div');
+        card.className = 'cat-card' + (isPicked ? ' selected' : '') + (isDoneFree ? ' is-done' : '');
+        card.setAttribute('data-bg', p.deco);
+        card.innerHTML = `
+          <span class="badge ${badgeCls}">${badgeText}</span>
+          <div class="cat-icon">${p.icon}</div>
+          <div class="cat-title">${p.title}</div>
+        `;
+        card.onclick = () => togglePickPack(i);
+        grid.appendChild(card);
+      });
     }
 
     renderMenu();
