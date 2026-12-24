@@ -50,7 +50,7 @@
       padding: 12px 18px;
     }
     .topbar-inner {
-      max-width: 940px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -98,7 +98,7 @@
     }
 
     .wrap {
-      max-width: 940px;
+      max-width: 980px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
@@ -138,9 +138,15 @@
 
     .cats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .cats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
     }
 
     .cat-card {
@@ -380,7 +386,6 @@
   </header>
 
   <div class="wrap">
-    <!-- الصفحة الرئيسية -->
     <div id="menuView">
       <div class="hero-card">
         <h1>تحدي فريقين في توب 10!</h1>
@@ -391,7 +396,6 @@
         </div>
       </div>
 
-      <!-- إعداد الفريقين واختيار 3 فئات -->
       <div class="panel" id="setupPanel" style="display:none;">
         <h3 style="margin:0 0 8px; font-weight:900;">إعداد جلسة الفريقين (اختر 3 فئات)</h3>
         <p class="muted">الحزم المجانية تُلعب مرة واحدة فقط لكل حساب. الحزم المقفلة تحتاج شراء لعبة واحدة (جلسة واحدة) أو كود التفعيل.</p>
@@ -420,7 +424,6 @@
       </div>
     </div>
 
-    <!-- صفحة اللعب -->
     <div id="gameView" style="display:none;">
       <div class="panel">
         <div class="teams-bar">
@@ -460,7 +463,6 @@
       </div>
     </div>
 
-    <!-- شاشة التتويج -->
     <div id="winnerView" style="display:none;">
       <div class="winner-banner">
         <div style="font-size:46px;">🏆</div>
@@ -475,7 +477,6 @@
     </div>
   </div>
 
-  <!-- مودال تسجيل الدخول مع رمز التحقق OTP -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-card">
       <h3 style="margin:0 0 8px; font-weight:900;">تسجيل الدخول برمز التحقق</h3>
@@ -503,7 +504,6 @@
     </div>
   </div>
 
-  <!-- مودال شراء لعبة واحدة (ليس اشتراكاً) ومزامنة الرصيد -->
   <div class="modal-backdrop" id="payModal">
     <div class="modal-card">
       <h3 style="margin:0 0 8px; font-weight:900;">شراء لعبة واحدة (تفعيل فوري)</h3>
@@ -525,6 +525,8 @@
 
   <script>
     const API_BASE = "https://top10-arena-api.axx7vn.workers.dev";
+    const LOCAL_OWNER_CODE = "AZ99";
+    const LOCAL_FRIEND_CODE = "FRD7";
 
     const PACKS = [
       { id:'free1', title:'أشهر 10 أندية في العالم', icon:'⚽', deco:'🏟️', locked:false, items:['ريال مدريد','برشلونة','مانشستر يونايتد','ليفربول','بايرن ميونخ','مانشستر سيتي','يوفنتوس','ميلان','أرسنال','باريس سان جيرمان'] },
@@ -539,7 +541,8 @@
       { id:'pro5', title:'المشروبات والقهوة', icon:'☕', deco:'🧋', locked:true, items:['قهوة سعودية','إسبريسو','لاتيه','كابتشينو','أمريكانو','ماتشا','شاي كرك','كورتادو','موكا','شاي أحمر'] },
       { id:'pro6', title:'الفضاء والمجموعة الشمسية', icon:'🪐', deco:'🚀', locked:true, items:['عطارد','الزهرة','الأرض','المريخ','المشتري','زحل','أورانوس','نبتون','الشمس','القمر'] },
       { id:'pro7', title:'الرياضات الأولمبية والجماعية', icon:'🏅', deco:'🎾', locked:true, items:['كرة القدم','كرة السلة','التنس','السباحة','الجري','الملاكمة','البادل','البولينغ','الكرة الطائرة','المبارزة'] },
-      { id:'pro8', title:'العلامات التجارية الفاخرة', icon:'💎', deco:'⌚', locked:true, items:['رولكس','أوميغا','لويس فيتون','غوتشي','ديور','شانيل','أرماني','كارتير','بربري','بالنسياغا'] }
+      { id:'pro8', title:'العلامات التجارية الفاخرة', icon:'💎', deco:'⌚', locked:true, items:['رولكس','أوميغا','لويس فيتون','غوتشي','ديور','شانيل','أرماني','كارتير','بربري','بالنسياغا'] },
+      { id:'pro9', title:'أشهر 10 سلاسل فالكونز وباور', icon:'🦅', deco:'⚡', locked:true, items:['سلسلة فالكونز','سلسلة باور','تحديات الكلانات','بطولات روكت ليق','مواسم الكلاسيكو','أفلام الكلان','سلسلة النخبة','مقاطع اللقطات','تحديات الأصدقاء','أقوى المواجهات'] }
     ];
 
     let sessionUser = JSON.parse(localStorage.getItem('arena_user') || 'null');
@@ -684,8 +687,11 @@
         });
         const data = await res.json();
         if (res.ok && data.ok) {
-          sessionCredits = Number(data.credits || 0);
-          localStorage.setItem("arena_credits", String(sessionCredits));
+          const serverCredits = Number(data.credits || 0);
+          if (serverCredits > sessionCredits) {
+            sessionCredits = serverCredits;
+            localStorage.setItem("arena_credits", String(sessionCredits));
+          }
           updateUserChip();
           return sessionCredits;
         }
@@ -694,12 +700,12 @@
     }
 
     async function openPayModal() {
-      if (!sessionUser) {
+      if (!sessionUser && !isOwnerMode) {
         openAuthModal();
         return;
       }
       const link = document.getElementById("checkoutLinkBtn");
-      if (link && link.dataset.baseHref) {
+      if (link && link.dataset.baseHref && sessionUser) {
         const sep = link.dataset.baseHref.includes("?") ? "&" : "?";
         link.href = `${link.dataset.baseHref}${sep}phone=${encodeURIComponent(sessionUser.phone)}`;
       }
@@ -709,16 +715,23 @@
 
     async function refreshPaymentStatus() {
       const statusEl = document.getElementById("payStatusText");
+      if (!sessionUser) {
+        statusEl.textContent = isOwnerMode ? "وضع المالك مفعّل (ألعاب غير محدودة)." : "سجل دخولك أولاً لمزامنة الرصيد.";
+        return;
+      }
       statusEl.textContent = "جاري التحقق من رصيد ألعابك...";
       const credits = await syncCreditsFromServer();
       if (credits > 0) {
-        statusEl.textContent = `تم تأكيد الدفع! لديك ${credits} لعبة جاهزة في حسابك (${sessionUser.phone}).`;
+        statusEl.textContent = `لديك ${credits} لعبة جاهزة في حسابك (${sessionUser.phone}).`;
       } else {
-        statusEl.textContent = `لا توجد ألعاب مفعّلة لرقم ${sessionUser.phone} حالياً. ادفع لعبة واحدة ثم اضغط «تحديث حالة الدفع».`;
+        statusEl.textContent = `لا توجد ألعاب مفعّلة لرقم ${sessionUser.phone} حالياً. ادفع لعبة واحدة أو أدخل كود التفعيل.`;
       }
     }
 
-    async function verifyCodeAgainstServer(code) {
+    async function verifyCodeAgainstServer(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      if (!code) return { ok: false, message: 'أدخل كود التفعيل.' };
+
       try {
         const res = await fetch(`${API_BASE}/redeem-code`, {
           method: 'POST',
@@ -734,7 +747,7 @@
             isOwnerMode = true;
             localStorage.setItem('arena_owner', '1');
           } else {
-            sessionCredits = Number(data.credits ?? sessionCredits + 1);
+            sessionCredits = Number(data.credits ?? sessionCredits + 3);
             localStorage.setItem('arena_credits', String(sessionCredits));
           }
           updateUserChip();
@@ -742,7 +755,26 @@
           return { ok: true, message: data.message || 'تم التفعيل بنجاح.' };
         }
       } catch (_) {}
-      return { ok: false, message: 'الكود غير صحيح أو تعذر التحقق من السيرفر.' };
+
+      if (code === LOCAL_OWNER_CODE) {
+        isOwnerMode = true;
+        localStorage.setItem('arena_owner', '1');
+        updateUserChip();
+        document.getElementById('setupPanel').style.display = 'block';
+        renderMenu();
+        return { ok: true, message: 'تم تفعيل وضع المالك بنجاح.' };
+      }
+
+      if (code === LOCAL_FRIEND_CODE) {
+        sessionCredits += 3;
+        localStorage.setItem('arena_credits', String(sessionCredits));
+        updateUserChip();
+        document.getElementById('setupPanel').style.display = 'block';
+        renderMenu();
+        return { ok: true, message: 'تمت إضافة 3 ألعاب للتجربة بنجاح.' };
+      }
+
+      return { ok: false, message: 'الكود غير صحيح.' };
     }
 
     async function applyActivationCode() {
