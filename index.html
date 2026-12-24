@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>توب تن أرينا | Top 10 Arena</title>
+  <title>توب 10 أرينا | Top 10 Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -249,6 +249,7 @@
     button.sec:hover { background: var(--bg); }
     button.gold { background: var(--gold); }
     button.green { background: var(--green); color: #052e16; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .teams-bar {
       display: grid;
@@ -323,13 +324,6 @@
       color: #92400e;
     }
     .muted { color: var(--muted); font-size: 13px; font-weight: 700; margin: 0 0 10px; }
-    code {
-      background: var(--bg);
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
-      padding: 1px 6px;
-      font-weight: 800;
-    }
 
     .modal-backdrop {
       display: none;
@@ -360,18 +354,27 @@
       margin-bottom: 16px;
     }
     .winner-banner h2 { margin: 8px 0; font-size: 32px; font-weight: 900; }
+    .otp-hint {
+      background: var(--gold-soft);
+      border: 2px dashed var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">👑 توب تن أرينا</div>
+      <div class="brand">👑 توب 10 أرينا</div>
       <div class="top-actions">
         <span class="user-chip" id="userStatusChip">زائر (غير مسجل)</span>
         <button class="icon-btn" title="تسجيل الدخول" onclick="openAuthModal()">👤</button>
         <button class="icon-btn" title="القوائم" onclick="goMenu()">☰</button>
-        <button class="icon-btn" title="تفعيل / كود المالك" onclick="openPayModal()">🔑</button>
+        <button class="icon-btn" title="كود التفعيل / شراء لعبة" onclick="openPayModal()">🔑</button>
       </div>
     </div>
   </header>
@@ -380,7 +383,7 @@
     <!-- الصفحة الرئيسية -->
     <div id="menuView">
       <div class="hero-card">
-        <h1>تحدي فريقين في توب تن!</h1>
+        <h1>تحدي فريقين في توب 10!</h1>
         <p>تصفّح الفئات بحرية، ثم اضغط «العب الآن» لتسجيل الدخول، تسمية الفريقين، واختيار <strong>3 فئات</strong> لجلسة اللعب. المركز #10 = 10 نقاط والمركز #1 = نقطة واحدة.</p>
         <div class="hero-cta-row">
           <button onclick="startTeamSetupFlow()">▶ العب الآن (فريقين)</button>
@@ -391,7 +394,7 @@
       <!-- إعداد الفريقين واختيار 3 فئات -->
       <div class="panel" id="setupPanel" style="display:none;">
         <h3 style="margin:0 0 8px; font-weight:900;">إعداد جلسة الفريقين (اختر 3 فئات)</h3>
-        <p class="muted">الحزم المجانية تُلعب مرة واحدة فقط لكل حساب. الحزم المقفلة تحتاج شراء جلسة لعبة واحدة (أو كود المالك).</p>
+        <p class="muted">الحزم المجانية تُلعب مرة واحدة فقط لكل حساب. الحزم المقفلة تحتاج شراء لعبة واحدة (جلسة واحدة) أو كود التفعيل.</p>
         <div class="row" style="margin-bottom:12px;">
           <input id="teamAInput" placeholder="اسم الفريق الأول (مثال: الصقور)" value="الفريق الأول" />
           <input id="teamBInput" placeholder="اسم الفريق الثاني (مثال: النمور)" value="الفريق الثاني" />
@@ -399,7 +402,7 @@
         <div class="row start">
           <button class="green" id="startMatchBtn" onclick="startMatch()">ابدأ المباراة (0 / 3 فئات)</button>
           <button class="sec" onclick="clearPickedPacks()">مسح الاختيار</button>
-          <button class="sec" onclick="openPayModal()">شراء / تفعيل جلسة</button>
+          <button class="sec" onclick="openPayModal()">شراء لعبة جديدة / كود التفعيل</button>
         </div>
         <div class="msg" id="setupMsg"></div>
       </div>
@@ -407,10 +410,10 @@
       <div class="cats-grid" id="catsGrid"></div>
 
       <div class="panel">
-        <p class="muted">إدارة الجلسة وكود المالك (مثال للتجربة: <code>OWNER-AZ-2026</code> — غيّره في الكود لسرّك الخاص)</p>
+        <p class="muted">إدخال كود التفعيل الخاص باللعبة أو الحساب</p>
         <div class="row">
-          <input id="ownerCodeInput" placeholder="أدخل كود المالك أو رمز الجلسة..." />
-          <button class="gold" onclick="applyOwnerOrSessionCode()">تفعيل</button>
+          <input id="activationCodeInput" placeholder="أدخل كود التفعيل..." />
+          <button class="gold" onclick="applyActivationCode()">تفعيل</button>
           <button class="sec" onclick="logoutUser()">تسجيل خروج</button>
         </div>
         <div class="msg" id="menuMsg"></div>
@@ -467,50 +470,61 @@
       </div>
       <div class="row">
         <button onclick="goMenu()">العودة للقوائم</button>
-        <button class="sec" onclick="openPayModal()">شراء جلسة جديدة</button>
+        <button class="sec" onclick="openPayModal()">شراء لعبة جديدة</button>
       </div>
     </div>
   </div>
 
-  <!-- مودال تسجيل الدخول -->
+  <!-- مودال تسجيل الدخول مع رمز التحقق OTP -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-card">
-      <h3 style="margin:0 0 8px; font-weight:900;">تسجيل الدخول للبدء</h3>
-      <p class="muted">أدخل رقم الجوال والإيميل لربط الحزم المجانية (مرة واحدة) ورمز الجلسة عبر واتساب.</p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
+      <h3 style="margin:0 0 8px; font-weight:900;">تسجيل الدخول برمز التحقق</h3>
+      <p class="muted">أدخل رقم جوالك لإرسال رمز التحقق وتفعيل حسابك مباشرة.</p>
+
+      <div id="otpStep1" style="display:flex; flex-direction:column; gap:10px;">
         <input id="authPhone" placeholder="رقم الجوال (مثال: 05XXXXXXXX)" />
-        <input id="authEmail" type="email" placeholder="البريد الإلكتروني" />
+        <input id="authEmail" type="email" placeholder="البريد الإلكتروني (اختياري)" />
         <div class="row">
-          <button onclick="submitLogin()">دخول ومتابعة</button>
+          <button id="sendOtpBtn" onclick="requestOtpCode()">إرسال رمز التحقق</button>
           <button class="sec" onclick="closeModal('authModal')">إغلاق</button>
         </div>
       </div>
+
+      <div id="otpStep2" style="display:none; flex-direction:column; gap:10px; margin-top:8px;">
+        <div class="otp-hint" id="otpPreviewText"></div>
+        <input id="authOtpInput" placeholder="أدخل رمز التحقق (6 أرقام)" maxlength="6" />
+        <div class="row">
+          <button class="green" onclick="confirmOtpLogin()">تأكيد وتفعيل الحساب</button>
+          <button class="sec" onclick="resetOtpFlow()">تغيير الرقم</button>
+        </div>
+      </div>
+
       <div class="msg" id="authMsg"></div>
     </div>
   </div>
 
-  <!-- مودال الدفع والرمز عبر واتساب -->
+  <!-- مودال شراء لعبة واحدة (ليس اشتراكاً) ومزامنة الرصيد -->
   <div class="modal-backdrop" id="payModal">
     <div class="modal-card">
-      <h3 style="margin:0 0 8px; font-weight:900;">شراء جلسة لعبة واحدة</h3>
-      <p class="muted">الجلسة الواحدة تفتح لك اختيار 3 فئات. بعد الدفع اطلب رمزك الخاص على واتساب المربوط برقمك وإيميلك.</p>
+      <h3 style="margin:0 0 8px; font-weight:900;">شراء لعبة واحدة (تفعيل فوري)</h3>
+      <p class="muted">الدفع يفتح لك <strong>لعبة واحدة فقط (3 فئات)</strong> وليس اشتراكاً متكرراً. بعد الدفع يتم إضافة الرصيد تلقائياً لحسابك.</p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="gold" onclick="requestWhatsappSessionCode()">📲 إرسال طلب الرمز على واتساب</button>
-        <input id="sessionCodeInput" placeholder="أدخل رمز الجلسة المرسل لك..." />
+        <a id="checkoutLinkBtn" data-base-href="https://top10-arena-api.axx7vn.workers.dev/checkout" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
+          <button type="button" class="gold" style="width:100%;">💳 إتمام دفع لعبة واحدة</button>
+        </a>
+        <button type="button" class="sec" onclick="refreshPaymentStatus()">🔄 تحديث حالة الدفع / مزامنة الرصيد</button>
+        <input id="sessionCodeInput" placeholder="أو أدخل كود التفعيل..." />
         <div class="row">
-          <button class="green" onclick="verifySessionCode()">تفعيل الجلسة</button>
-          <button class="sec" onclick="closeModal('payModal')">إغلاق</button>
+          <button type="button" class="green" onclick="verifyActivationFromModal()">تفعيل الكود</button>
+          <button type="button" class="sec" onclick="closeModal('payModal')">إغلاق</button>
         </div>
       </div>
-      <div class="msg" id="payMsg"></div>
+      <div class="msg" id="payStatusText"></div>
     </div>
   </div>
 
   <script>
-    // إعدادات الربط (استبدلها بسيرفرك عند التفعيل الحقيقي)
-    const API_BASE = 'https://YOUR-WORKER.workers.dev';
-    const WHATSAPP_OWNER = '9665XXXXXXXX'; // رقمك بصيغة دولية بدون +
-    const OWNER_SECRET_CODE = 'OWNER-AZ-2026'; // غيّره لكودك الخاص كمالك
+    const API_BASE = "https://top10-arena-api.axx7vn.workers.dev";
 
     const PACKS = [
       { id:'free1', title:'أشهر 10 أندية في العالم', icon:'⚽', deco:'🏟️', locked:false, items:['ريال مدريد','برشلونة','مانشستر يونايتد','ليفربول','بايرن ميونخ','مانشستر سيتي','يوفنتوس','ميلان','أرسنال','باريس سان جيرمان'] },
@@ -529,9 +543,13 @@
     ];
 
     let sessionUser = JSON.parse(localStorage.getItem('arena_user') || 'null');
-    let sessionCredits = Number(localStorage.getItem('arena_credits') || '0'); // عدد جلسات اللعب المدفوعة المتبقية
+    let sessionCredits = Number(localStorage.getItem('arena_credits') || '0');
     let isOwnerMode = localStorage.getItem('arena_owner') === '1';
     let completedFree = new Set(JSON.parse(localStorage.getItem('arena_free_done') || '[]'));
+
+    let pendingOtpPhone = '';
+    let pendingOtpEmail = '';
+    let localOtpFallback = '';
 
     let pickedIndices = [];
     let matchState = null;
@@ -549,31 +567,97 @@
     function updateUserChip() {
       const chip = document.getElementById('userStatusChip');
       if (!sessionUser) {
-        chip.textContent = isOwnerMode ? '👑 وضع المالك' : 'زائر (غير مسجل)';
+        chip.textContent = isOwnerMode ? 'وضع المالك' : 'زائر (غير مسجل)';
         return;
       }
-      const modeText = isOwnerMode ? 'مالك ∞' : `جلسات: ${sessionCredits}`;
+      const modeText = isOwnerMode ? 'مالك ∞' : `ألعاب: ${sessionCredits}`;
       chip.textContent = `${sessionUser.phone} | ${modeText}`;
     }
 
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-    function openAuthModal() { openModal('authModal'); }
-    function openPayModal() {
-      if (!sessionUser) { openAuthModal(); return; }
-      openModal('payModal');
+    function openAuthModal() {
+      resetOtpFlow();
+      document.getElementById('authMsg').textContent = '';
+      openModal('authModal');
     }
 
-    function submitLogin() {
+    function resetOtpFlow() {
+      pendingOtpPhone = '';
+      pendingOtpEmail = '';
+      localOtpFallback = '';
+      document.getElementById('otpStep1').style.display = 'flex';
+      document.getElementById('otpStep2').style.display = 'none';
+      document.getElementById('authOtpInput').value = '';
+    }
+
+    async function requestOtpCode() {
       const phone = normalizePhone(document.getElementById('authPhone').value);
       const email = document.getElementById('authEmail').value.trim().toLowerCase();
-      if (phone.length < 11 || !email.includes('@')) {
-        document.getElementById('authMsg').textContent = 'أدخل رقم جوال صحيح وإيميل صحيح.';
+      if (phone.length < 11) {
+        document.getElementById('authMsg').textContent = 'أدخل رقم جوال صحيح (مثال: 05XXXXXXXX).';
         return;
       }
-      sessionUser = { phone, email };
+
+      pendingOtpPhone = phone;
+      pendingOtpEmail = email;
+      document.getElementById('authMsg').textContent = 'جاري إرسال رمز التحقق...';
+
+      let sentViaServer = false;
+      try {
+        const res = await fetch(`${API_BASE}/send-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, email })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          sentViaServer = true;
+          document.getElementById('otpPreviewText').textContent = `تم إرسال رمز التحقق إلى الرقم ${phone}.`;
+        }
+      } catch (_) {}
+
+      if (!sentViaServer) {
+        localOtpFallback = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('otpPreviewText').textContent = `رمز التحقق المؤقت للرقم ${phone}: ${localOtpFallback}`;
+      }
+
+      document.getElementById('otpStep1').style.display = 'none';
+      document.getElementById('otpStep2').style.display = 'flex';
+      document.getElementById('authMsg').textContent = '';
+    }
+
+    async function confirmOtpLogin() {
+      const code = document.getElementById('authOtpInput').value.trim();
+      if (!code) {
+        document.getElementById('authMsg').textContent = 'أدخل رمز التحقق أولاً.';
+        return;
+      }
+
+      let verified = false;
+      try {
+        const res = await fetch(`${API_BASE}/verify-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: pendingOtpPhone, code })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) verified = true;
+      } catch (_) {}
+
+      if (!verified && localOtpFallback && code === localOtpFallback) {
+        verified = true;
+      }
+
+      if (!verified) {
+        document.getElementById('authMsg').textContent = 'رمز التحقق غير صحيح.';
+        return;
+      }
+
+      sessionUser = { phone: pendingOtpPhone, email: pendingOtpEmail };
       localStorage.setItem('arena_user', JSON.stringify(sessionUser));
       closeModal('authModal');
+      await syncCreditsFromServer();
       updateUserChip();
       document.getElementById('setupPanel').style.display = 'block';
       renderMenu();
@@ -588,6 +672,92 @@
       document.getElementById('setupPanel').style.display = 'none';
       document.getElementById('menuMsg').textContent = 'تم تسجيل الخروج.';
       renderMenu();
+    }
+
+    async function syncCreditsFromServer() {
+      if (!sessionUser) return 0;
+      try {
+        const res = await fetch(`${API_BASE}/user-credits`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone: sessionUser.phone }),
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          sessionCredits = Number(data.credits || 0);
+          localStorage.setItem("arena_credits", String(sessionCredits));
+          updateUserChip();
+          return sessionCredits;
+        }
+      } catch (_) {}
+      return sessionCredits;
+    }
+
+    async function openPayModal() {
+      if (!sessionUser) {
+        openAuthModal();
+        return;
+      }
+      const link = document.getElementById("checkoutLinkBtn");
+      if (link && link.dataset.baseHref) {
+        const sep = link.dataset.baseHref.includes("?") ? "&" : "?";
+        link.href = `${link.dataset.baseHref}${sep}phone=${encodeURIComponent(sessionUser.phone)}`;
+      }
+      openModal("payModal");
+      await refreshPaymentStatus();
+    }
+
+    async function refreshPaymentStatus() {
+      const statusEl = document.getElementById("payStatusText");
+      statusEl.textContent = "جاري التحقق من رصيد ألعابك...";
+      const credits = await syncCreditsFromServer();
+      if (credits > 0) {
+        statusEl.textContent = `تم تأكيد الدفع! لديك ${credits} لعبة جاهزة في حسابك (${sessionUser.phone}).`;
+      } else {
+        statusEl.textContent = `لا توجد ألعاب مفعّلة لرقم ${sessionUser.phone} حالياً. ادفع لعبة واحدة ثم اضغط «تحديث حالة الدفع».`;
+      }
+    }
+
+    async function verifyCodeAgainstServer(code) {
+      try {
+        const res = await fetch(`${API_BASE}/redeem-code`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: sessionUser ? sessionUser.phone : '',
+            code
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          if (data.role === 'owner') {
+            isOwnerMode = true;
+            localStorage.setItem('arena_owner', '1');
+          } else {
+            sessionCredits = Number(data.credits ?? sessionCredits + 1);
+            localStorage.setItem('arena_credits', String(sessionCredits));
+          }
+          updateUserChip();
+          renderMenu();
+          return { ok: true, message: data.message || 'تم التفعيل بنجاح.' };
+        }
+      } catch (_) {}
+      return { ok: false, message: 'الكود غير صحيح أو تعذر التحقق من السيرفر.' };
+    }
+
+    async function applyActivationCode() {
+      const code = document.getElementById('activationCodeInput').value.trim();
+      if (!code) return;
+      const result = await verifyCodeAgainstServer(code);
+      document.getElementById('menuMsg').textContent = result.message;
+    }
+
+    async function verifyActivationFromModal() {
+      const code = document.getElementById('sessionCodeInput').value.trim();
+      if (!code) return;
+      const result = await verifyCodeAgainstServer(code);
+      document.getElementById('payStatusText').textContent = result.message;
+      if (result.ok) closeModal('payModal');
     }
 
     function startTeamSetupFlow() {
@@ -627,7 +797,7 @@
         pickedIndices.splice(pos, 1);
       } else {
         if (pickedIndices.length >= 3) {
-          document.getElementById('setupMsg').textContent = 'يمكنك اختيار 3 فئات فقط في الجلسة الواحدة.';
+          document.getElementById('setupMsg').textContent = 'يمكنك اختيار 3 فئات فقط في اللعبة الواحدة.';
           return;
         }
         pickedIndices.push(idx);
@@ -708,7 +878,7 @@
 
       const slots = document.getElementById('slots');
       slots.innerHTML = pack.items.map((item, i) => {
-        const pts = i + 1; // المركز #10 = 10 نقاط، #1 = نقطة واحدة
+        const pts = i + 1;
         const revealed = r.found.has(i);
         return `
           <div class="slot ${revealed ? 'revealed' : 'locked'}">
@@ -741,7 +911,7 @@
 
       if (idx !== -1) {
         r.found.add(idx);
-        const pts = idx + 1; // #10 = 10 نقاط، #1 = نقطة
+        const pts = idx + 1;
         if (matchState.turn === 'A') matchState.scoreA += pts;
         else matchState.scoreB += pts;
         document.getElementById('gameMsg').textContent = `صح! ${matchState.turn === 'A' ? matchState.teamA : matchState.teamB} كشف #${pts} وأخذ ${pts} نقاط.`;
@@ -796,58 +966,6 @@
       renderMenu();
     }
 
-    function requestWhatsappSessionCode() {
-      if (!sessionUser) { openAuthModal(); return; }
-      const text = encodeURIComponent(
-        `طلب رمز جلسة لعبة واحدة (3 فئات) في توب تن أرينا.\nالجوال: ${sessionUser.phone}\nالإيميل: ${sessionUser.email}`
-      );
-      window.open(`https://wa.me/${WHATSAPP_OWNER}?text=${text}`, '_blank');
-    }
-
-    async function verifySessionCode() {
-      const code = document.getElementById('sessionCodeInput').value.trim();
-      if (!code) return;
-      if (code === OWNER_SECRET_CODE) {
-        isOwnerMode = true;
-        localStorage.setItem('arena_owner', '1');
-        updateUserChip();
-        closeModal('payModal');
-        renderMenu();
-        return;
-      }
-      // تحقق عبر السيرفر (مطلوب للإنتاج لمنع مشاركة الرموز)
-      try {
-        const res = await fetch(`${API_BASE}/verify-session`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ phone: sessionUser.phone, email: sessionUser.email, code })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          sessionCredits += 1;
-          localStorage.setItem('arena_credits', String(sessionCredits));
-          updateUserChip();
-          closeModal('payModal');
-          renderMenu();
-          return;
-        }
-      } catch (_) {}
-      document.getElementById('payMsg').textContent = 'الرمز غير صحيح أو غير مرتبط برقمك/إيميلك.';
-    }
-
-    function applyOwnerOrSessionCode() {
-      const code = document.getElementById('ownerCodeInput').value.trim();
-      if (code === OWNER_SECRET_CODE) {
-        isOwnerMode = true;
-        localStorage.setItem('arena_owner', '1');
-        updateUserChip();
-        document.getElementById('menuMsg').textContent = 'تم تفعيل وضع المالك بنجاح.';
-        renderMenu();
-      } else {
-        document.getElementById('menuMsg').textContent = 'كود المالك غير صحيح.';
-      }
-    }
-
     function renderMenu() {
       updateUserChip();
       const grid = document.getElementById('catsGrid');
@@ -855,7 +973,7 @@
       PACKS.forEach((p, i) => {
         const isPicked = pickedIndices.includes(i);
         const isDoneFree = !p.locked && completedFree.has(p.id) && !isOwnerMode;
-        let badgeText = p.locked ? '🔒 جلسة' : 'مجاني (مرة)';
+        let badgeText = p.locked ? '🔒 لعبة' : 'مجاني (مرة)';
         let badgeCls = p.locked ? 'lock' : 'free';
         if (isPicked) { badgeText = 'مختار'; badgeCls = 'pick'; }
         else if (isDoneFree) { badgeText = 'مكتمل'; badgeCls = 'done'; }
@@ -874,6 +992,7 @@
     }
 
     renderMenu();
+    if (sessionUser) syncCreditsFromServer();
   </script>
 </body>
 </html>
