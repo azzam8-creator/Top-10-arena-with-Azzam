@@ -5,124 +5,470 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>توب تن التحدي | Top 10 Arena</title>
   <style>
-    :root { --bg:#0f172a; --card:#1e293b; --accent:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
-    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--text); padding:16px; }
-    .wrap { max-width:720px; margin:0 auto; }
-    .card { background:var(--card); border-radius:16px; padding:18px; margin-bottom:14px; }
-    h1 { margin:0 0 6px; font-size:24px; }
-    .muted { color:var(--muted); font-size:14px; margin:0 0 12px; }
-    .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-    button, input, select { border-radius:10px; border:1px solid #334155; padding:10px 12px; font-size:15px; }
-    input, select { background:#0f172a; color:var(--text); flex:1; min-width:180px; }
-    button { background:var(--accent); color:#052e16; font-weight:700; border:none; cursor:pointer; }
-    button.sec { background:#334155; color:var(--text); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px; }
-    .slot { background:#0f172a; border:1px solid #334155; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; }
-    .locked { opacity:.6; }
-    .msg { min-height:22px; font-weight:600; margin-top:8px; }
+    :root {
+      --bg1: #0b1026;
+      --bg2: #161d40;
+      --card: rgba(30, 39, 73, 0.82);
+      --card-hover: rgba(41, 53, 98, 0.95);
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+      --gold: #facc15;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.22), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.20), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.14), transparent 40%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 920px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 14px 12px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* شبكة المربعات (الكاتيجوريز) */
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .cat-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 12px 16px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 165px;
+    }
+
+    .cat-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle, var(--glow, rgba(56,189,248,0.28)) 0%, transparent 65%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .cat-card::after {
+      content: attr(data-bg);
+      position: absolute;
+      font-size: 76px;
+      opacity: 0.08;
+      bottom: -14px;
+      left: -10px;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .cat-card.is-locked {
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+    .cat-card.is-locked:hover {
+      border-color: var(--gold);
+    }
+
+    .cat-icon {
+      position: relative;
+      z-index: 1;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+
+    .cat-title {
+      position: relative;
+      z-index: 1;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge.free { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    .badge.lock { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250,204,21,0.4); }
+
+    /* كرت تفعيل الكود */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input {
+      background: rgba(11, 16, 38, 0.85);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 15px;
+      flex: 1;
+      min-width: 180px;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #062133;
+      background: linear-gradient(135deg, #38bdf8, #4ade80);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button.sec {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    button.gold {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #1f1600;
+    }
+
+    /* صفحة اللعب + رسومات خلفية هادئة */
+    #gameView { display: none; position: relative; }
+    .game-bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .deco-item {
+      position: absolute;
+      font-size: 64px;
+      opacity: 0.06;
+      filter: blur(0.4px);
+      animation: floaty 8s ease-in-out infinite alternate;
+    }
+    @keyframes floaty {
+      from { transform: translateY(0) rotate(-6deg); }
+      to { transform: translateY(-16px) rotate(6deg); }
+    }
+
+    .game-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .game-title-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .game-title-box .cat-icon { margin: 0; width: 54px; height: 54px; font-size: 28px; }
+    .game-title-box h2 { margin: 0; font-size: 20px; }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .stat-pill {
+      background: rgba(11, 16, 38, 0.7);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .msg {
+      min-height: 24px;
+      font-weight: 700;
+      margin-top: 10px;
+      font-size: 15px;
+      color: #fde047;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .slot {
+      background: rgba(11, 16, 38, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      transition: all 0.25s ease;
+    }
+    .slot.revealed {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.55);
+    }
+    .slot .num {
+      font-weight: 900;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+    .slot.locked strong { color: var(--muted); letter-spacing: 2px; }
+    .muted { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
   </style>
 </head>
 <body>
+
+  <div class="game-bg-deco" id="bgDeco"></div>
+
   <div class="wrap">
-    <div class="card">
-      <h1>توب تن التحدي</h1>
-      <p class="muted">نسخة تجريبية للمشاركة مع الأصدقاء — خمّن 10 إجابات قبل انتهاء المحاولات.</p>
-      <div class="row">
-        <select id="topicSelect"></select>
-        <button class="sec" onclick="resetRound()">جولة جديدة</button>
+    <!-- الصفحة الرئيسية: مربعات الكاتيجوريز -->
+    <div id="menuView">
+      <div class="header">
+        <h1>توب تن التحدي</h1>
+        <p>اختر مربع التحدي وابدأ تخمين أشهر 10 إجابات!</p>
       </div>
-      <div class="row">
-        <input id="guessInput" placeholder="اكتب إجابتك هنا..." onkeydown="if(event.key==='Enter') submitGuess()" />
-        <button onclick="submitGuess()">تخمين</button>
+
+      <div class="cats-grid" id="catsGrid"></div>
+
+      <div class="panel">
+        <p class="muted">لتفعيل جميع الحزم المقفلة (كود التجربة: <code>ALL2026</code>)</p>
+        <div class="row">
+          <input id="codeInput" placeholder="أدخل كود التفعيل..." />
+          <button class="gold" onclick="unlockCode()">تفعيل</button>
+          <button class="sec" onclick="relockAll()">إعادة القفل</button>
+        </div>
+        <div class="msg" id="menuMsg"></div>
       </div>
-      <div class="row">
-        <span>النقاط: <strong id="score">0</strong></span>
-        <span>الأخطاء: <strong id="strikes">0</strong> / 4</span>
-      </div>
-      <div class="msg" id="msg"></div>
     </div>
 
-    <div class="card">
-      <div class="grid" id="slots"></div>
-    </div>
+    <!-- صفحة اللعب والإجابات -->
+    <div id="gameView">
+      <div class="panel">
+        <div class="game-hero">
+          <div class="game-title-box">
+            <div class="cat-icon" id="gameIcon">🎯</div>
+            <div>
+              <h2 id="gameTitle">اسم الكاتيجوري</h2>
+              <span class="muted">خمّن 10 إجابات قبل ما تخلص المحاولات</span>
+            </div>
+          </div>
+          <div class="row">
+            <button class="sec" onclick="resetRound()">جولة جديدة</button>
+            <button class="sec" onclick="goMenu()">↩ القوائم</button>
+          </div>
+        </div>
 
-    <div class="card">
-      <p class="muted">تفعيل حزمة إضافية (كود التجربة: <code>ALL2026</code>)</p>
-      <div class="row">
-        <input id="codeInput" placeholder="أدخل كود التفعيل" />
-        <button class="sec" onclick="unlockCode()">تفعيل</button>
+        <div class="row">
+          <input id="guessInput" placeholder="اكتب إجابتك هنا..." onkeydown="if(event.key==='Enter') submitGuess()" />
+          <button onclick="submitGuess()">تخمين</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat-pill">النقاط: <strong id="score">0</strong></div>
+          <div class="stat-pill">الأخطاء: <strong id="strikes">0</strong> / 4</div>
+          <div class="stat-pill">المكشوف: <strong id="foundCount">0</strong> / 10</div>
+        </div>
+
+        <div class="msg" id="gameMsg"></div>
+      </div>
+
+      <div class="panel">
+        <div class="slots-grid" id="slots"></div>
       </div>
     </div>
   </div>
 
   <script>
     const PACKS = [
-      { id:'free1', title:'مجاني: أشهر 10 أندية في العالم', locked:false, items:['ريال مدريد','برشلونة','مانشستر يونايتد','ليفربول','بايرن ميونخ','مانشستر سيتي','يوفنتوس','ميلان','أرسنال','باريس سان جيرمان'] },
-      { id:'free2', title:'مجاني: أشهر 10 ألعاب فيديو', locked:false, items:['ماين كرافت','قراند','فيفا','فورتنايت','ببجي','روبلوكس','كول أوف ديوتي','تتريس','ماريو كارت','ريد ديد'] },
-      { id:'pro1', title:'🔒 حزمة الأفلام والمسلسلات (أشهر 10)', locked:true, items:['بريكنق باد','قيم أوف ثرونز','لا كاسا دي بابيل','سكسشن','سترينجر ثينقز','إنسبشن','ذا دارك نايت','تيتانيك','أفاتار','جوكر'] },
-      { id:'free3', title:'مجاني: أشهر 10 أكلات شعبية سعودية', locked:false, items:['كبسة','مندي','جريش','قرصان','معصوب','مظبي','عريكة','سليق','مفطح','مرقوق'] },
-      { id:'free4', title:'مجاني: أشهر 10 دول عربية', locked:false, items:['السعودية','مصر','الإمارات','قطر','الكويت','البحرين','عمان','الأردن','المغرب','تونس'] },
-      { id:'free5', title:'مجاني: أشهر 10 سيارات على الطرق', locked:false, items:['تويوتا كامري','لاندكروزر','هيونداي سوناتا','نيسان باترول','فورد تورس','هوندا أكورد','لكزس','مازدا','شيفروليه تاهو','جي إم سي يوكن'] },
-      { id:'pro2', title:'🔒 حزمة الكرة العالمية (أشهر 10 نجوم)', locked:true, items:['رونالدو','ميسي','مبابي','هالاند','بنزيما','صلاح','ليفاندوفسكي','نيمار','دي بروين','بيلينغهام'] },
-      { id:'pro3', title:'🔒 حزمة التقنية والإنترنت (أشهر 10 منصات)', locked:true, items:['يوتيوب','تيك توك','إنستغرام','إكس','سناب شات','نتفليكس','سبوتيفاي','ديسكورد','جيميل','واتساب'] },
-      { id:'pro4', title:'🔒 حزمة المعالم العالمية', locked:true, items:['برج إيفل','برج خليفة','الأهرامات','سور الصين العظيم','الكولوسيوم','تاج محل','تمثال الحرية','ساعة بيغ بن','الكعبة المشرفة','البتراء'] },
-      { id:'pro5', title:'🔒 حزمة المشروبات والقهوة', locked:true, items:['قهوة سعودية','إسبريسو','لاتيه','كابتشينو','أمريكانو','ماتشا','شاي كرك','كورتادو','موكا','شاي أحمر'] },
-      { id:'pro6', title:'🔒 حزمة الفضاء والمجموعة الشمسية', locked:true, items:['عطارد','الزهرة','الأرض','المريخ','المشتري','زحل','أورانوس','نبتون','الشمس','القمر'] },
-      { id:'pro7', title:'🔒 حزمة الرياضات الأولمبية والجماعية', locked:true, items:['كرة القدم','كرة السلة','التنس','السباحة','الجري','الملاكمة','البادل','البولينغ','الكرة الطائرة','المبارزة'] },
-      { id:'pro8', title:'🔒 حزمة العلامات التجارية الفاخرة', locked:true, items:['رولكس','أوميغا','لويس فيتون','غوتشي','ديور','شانيل','أرماني','كارتير','بربري','بالنسياغا'] }
+      { id:'free1', title:'أشهر 10 أندية في العالم', icon:'⚽', deco:'🏟️', glow:'rgba(34,197,94,0.32)', locked:false, items:['ريال مدريد','برشلونة','مانشستر يونايتد','ليفربول','بايرن ميونخ','مانشستر سيتي','يوفنتوس','ميلان','أرسنال','باريس سان جيرمان'] },
+      { id:'free2', title:'أشهر 10 ألعاب فيديو', icon:'🎮', deco:'🕹️', glow:'rgba(168,85,247,0.34)', locked:false, items:['ماين كرافت','قراند','فيفا','فورتنايت','ببجي','روبلوكس','كول أوف ديوتي','تتريس','ماريو كارت','ريد ديد'] },
+      { id:'free3', title:'أشهر 10 أكلات شعبية سعودية', icon:'🍛', deco:'🍽️', glow:'rgba(245,158,11,0.32)', locked:false, items:['كبسة','مندي','جريش','قرصان','معصوب','مظبي','عريكة','سليق','مفطح','مرقوق'] },
+      { id:'free4', title:'أشهر 10 دول عربية', icon:'🌍', deco:'🧭', glow:'rgba(56,189,248,0.32)', locked:false, items:['السعودية','مصر','الإمارات','قطر','الكويت','البحرين','عمان','الأردن','المغرب','تونس'] },
+      { id:'free5', title:'أشهر 10 سيارات على الطرق', icon:'🚗', deco:'🏁', glow:'rgba(239,68,68,0.28)', locked:false, items:['تويوتا كامري','لاندكروزر','هيونداي سوناتا','نيسان باترول','فورد تورس','هوندا أكورد','لكزس','مازدا','شيفروليه تاهو','جي إم سي يوكن'] },
+      { id:'pro1', title:'الأفلام والمسلسلات', icon:'🎬', deco:'🍿', glow:'rgba(250,204,21,0.26)', locked:true, items:['بريكنق باد','قيم أوف ثرونز','لا كاسا دي بابيل','سكسشن','سترينجر ثينقز','إنسبشن','ذا دارك نايت','تيتانيك','أفاتار','جوكر'] },
+      { id:'pro2', title:'نجوم الكرة العالمية', icon:'🏆', deco:'⚽', glow:'rgba(250,204,21,0.26)', locked:true, items:['رونالدو','ميسي','مبابي','هالاند','بنزيما','صلاح','ليفاندوفسكي','نيمار','دي بروين','بيلينغهام'] },
+      { id:'pro3', title:'التقنية والإنترنت', icon:'💻', deco:'📱', glow:'rgba(250,204,21,0.26)', locked:true, items:['يوتيوب','تيك توك','إنستغرام','إكس','سناب شات','نتفليكس','سبوتيفاي','ديسكورد','جيميل','واتساب'] },
+      { id:'pro4', title:'المعالم العالمية', icon:'🗼', deco:'🗺️', glow:'rgba(250,204,21,0.26)', locked:true, items:['برج إيفل','برج خليفة','الأهرامات','سور الصين العظيم','الكولوسيوم','تاج محل','تمثال الحرية','ساعة بيغ بن','الكعبة المشرفة','البتراء'] },
+      { id:'pro5', title:'المشروبات والقهوة', icon:'☕', deco:'🧋', glow:'rgba(250,204,21,0.26)', locked:true, items:['قهوة سعودية','إسبريسو','لاتيه','كابتشينو','أمريكانو','ماتشا','شاي كرك','كورتادو','موكا','شاي أحمر'] },
+      { id:'pro6', title:'الفضاء والمجموعة الشمسية', icon:'🪐', deco:'🚀', glow:'rgba(250,204,21,0.26)', locked:true, items:['عطارد','الزهرة','الأرض','المريخ','المشتري','زحل','أورانوس','نبتون','الشمس','القمر'] },
+      { id:'pro7', title:'الرياضات الأولمبية والجماعية', icon:'🏅', deco:'🎾', glow:'rgba(250,204,21,0.26)', locked:true, items:['كرة القدم','كرة السلة','التنس','السباحة','الجري','الملاكمة','البادل','البولينغ','الكرة الطائرة','المبارزة'] },
+      { id:'pro8', title:'العلامات التجارية الفاخرة', icon:'💎', deco:'⌚', glow:'rgba(250,204,21,0.26)', locked:true, items:['رولكس','أوميغا','لويس فيتون','غوتشي','ديور','شانيل','أرماني','كارتير','بربري','بالنسياغا'] }
     ];
+
     let unlocked = JSON.parse(localStorage.getItem('top10_unlocked') || '[]');
     let current = 0, found = new Set(), strikes = 0, score = 0;
 
     function norm(s){ return s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/^ال/,'').trim(); }
     function isUnlocked(p){ return !p.locked || unlocked.includes(p.id) || unlocked.includes('ALL2026'); }
 
-    function renderTopics(){
-      const sel = document.getElementById('topicSelect');
-      sel.innerHTML = '';
-      PACKS.forEach((p,i)=>{
-        const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = isUnlocked(p) ? p.title.replace('🔒 ','') : p.title;
-        sel.appendChild(opt);
+    function renderMenu(){
+      const grid = document.getElementById('catsGrid');
+      grid.innerHTML = '';
+      PACKS.forEach((p, i) => {
+        const open = isUnlocked(p);
+        const card = document.createElement('div');
+        card.className = 'cat-card' + (open ? '' : ' is-locked');
+        card.style.setProperty('--glow', p.glow);
+        card.setAttribute('data-bg', p.deco);
+        card.innerHTML = `
+          <span class="badge ${open ? 'free' : 'lock'}">${open ? 'مفتوح' : '🔒 مقفل'}</span>
+          <div class="cat-icon">${p.icon}</div>
+          <div class="cat-title">${p.title}</div>
+        `;
+        card.onclick = () => {
+          if (!open) {
+            document.getElementById('menuMsg').textContent = 'هذه الحزمة مقفلة 🔒 — أدخل كود ALL2026 بالأسفل لتفعيلها.';
+            return;
+          }
+          openPack(i);
+        };
+        grid.appendChild(card);
       });
-      sel.value = current;
-      sel.onchange = ()=>{
-        const idx = +sel.value;
-        if(!isUnlocked(PACKS[idx])){ setMsg('هذه الحزمة مقفلة، استخدم كود ALL2026 للتجربة.'); sel.value = current; return; }
-        current = idx; resetRound();
-      };
     }
 
-    function resetRound(){ found = new Set(); strikes = 0; setMsg(''); renderBoard(); }
+    function renderBgDeco(pack){
+      const deco = document.getElementById('bgDeco');
+      const positions = [
+        { top:'8%', left:'6%', delay:'0s' },
+        { top:'18%', right:'8%', delay:'1s' },
+        { top:'52%', left:'4%', delay:'2s' },
+        { top:'68%', right:'6%', delay:'0.5s' },
+        { bottom:'8%', left:'28%', delay:'1.5s' },
+        { bottom:'10%', right:'26%', delay:'2.2s' }
+      ];
+      deco.innerHTML = positions.map((pos, idx) => {
+        const symbol = idx % 2 === 0 ? pack.icon : pack.deco;
+        const style = Object.entries(pos).map(([k,v]) => k === 'delay' ? `animation-delay:${v}` : `${k}:${v}`).join(';');
+        return `<div class="deco-item" style="${style}">${symbol}</div>`;
+      }).join('');
+    }
+
+    function openPack(idx){
+      current = idx;
+      const p = PACKS[current];
+      document.getElementById('gameIcon').textContent = p.icon;
+      document.getElementById('gameTitle').textContent = p.title;
+      document.getElementById('menuView').style.display = 'none';
+      document.getElementById('gameView').style.display = 'block';
+      renderBgDeco(p);
+      resetRound();
+    }
+
+    function goMenu(){
+      document.getElementById('gameView').style.display = 'none';
+      document.getElementById('menuView').style.display = 'block';
+      document.getElementById('bgDeco').innerHTML = '';
+      document.getElementById('menuMsg').textContent = '';
+      renderMenu();
+    }
+
+    function resetRound(){
+      found = new Set();
+      strikes = 0;
+      document.getElementById('gameMsg').textContent = '';
+      document.getElementById('guessInput').value = '';
+      renderBoard();
+    }
 
     function renderBoard(){
       document.getElementById('score').textContent = score;
       document.getElementById('strikes').textContent = strikes;
+      document.getElementById('foundCount').textContent = found.size;
       const box = document.getElementById('slots');
       const items = PACKS[current].items;
-      box.innerHTML = items.map((item,i)=>`
-        <div class="slot ${found.has(i)?'':'locked'}">
-          <span>#${i+1}</span>
-          <strong>${found.has(i)?item:'••••••'}</strong>
-        </div>`).join('');
+      box.innerHTML = items.map((item, i) => `
+        <div class="slot ${found.has(i) ? 'revealed' : 'locked'}">
+          <span class="num">#${i+1}</span>
+          <strong>${found.has(i) ? item : '••••••'}</strong>
+        </div>
+      `).join('');
     }
 
     function submitGuess(){
       const inp = document.getElementById('guessInput');
       const g = norm(inp.value);
-      if(!g) return;
+      if (!g) return;
       const items = PACKS[current].items;
-      const idx = items.findIndex((x,i)=>!found.has(i) && (norm(x).includes(g) || g.includes(norm(x))));
-      if(idx !== -1){
+      const idx = items.findIndex((x, i) => !found.has(i) && (norm(x).includes(g) || g.includes(norm(x))));
+      if (idx !== -1) {
         found.add(idx);
         score += (10 - idx) * 10;
-        setMsg('صح! كشفت #' + (idx+1));
+        document.getElementById('gameMsg').textContent = 'صح! كشفت الإجابة #' + (idx + 1);
       } else {
         strikes++;
-        setMsg('غلط! حاول مرة ثانية');
-        if(strikes >= 4){ items.forEach((_,i)=>found.add(i)); setMsg('انتهت المحاولات، تم كشف القائمة.'); }
+        document.getElementById('gameMsg').textContent = 'غلط! حاول مرة ثانية';
+        if (strikes >= 4) {
+          items.forEach((_, i) => found.add(i));
+          document.getElementById('gameMsg').textContent = 'انتهت المحاولات، تم كشف القائمة كاملة.';
+        }
       }
       inp.value = '';
       renderBoard();
@@ -130,18 +476,24 @@
 
     function unlockCode(){
       const code = document.getElementById('codeInput').value.trim().toUpperCase();
-      if(code === 'ALL2026'){
+      if (code === 'ALL2026') {
         unlocked = ['ALL2026'];
         localStorage.setItem('top10_unlocked', JSON.stringify(unlocked));
-        renderTopics();
-        setMsg('تم تفعيل جميع الحزم بنجاح!');
+        renderMenu();
+        document.getElementById('menuMsg').textContent = 'تم تفعيل جميع الحزم بنجاح!';
       } else {
-        setMsg('الكود غير صحيح، جرّب ALL2026');
+        document.getElementById('menuMsg').textContent = 'الكود غير صحيح، جرّب ALL2026';
       }
     }
 
-    function setMsg(t){ document.getElementById('msg').textContent = t; }
-    renderTopics(); renderBoard();
+    function relockAll(){
+      unlocked = [];
+      localStorage.removeItem('top10_unlocked');
+      renderMenu();
+      document.getElementById('menuMsg').textContent = 'تمت إعادة قفل الحزم الإضافية.';
+    }
+
+    renderMenu();
   </script>
 </body>
 </html>
