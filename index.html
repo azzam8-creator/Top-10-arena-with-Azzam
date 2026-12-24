@@ -3,54 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>توب تن التحدي | Top 10 Arena</title>
+  <title>توب تن أرينا | Top 10 Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg1: #0b1026;
-      --bg2: #161d40;
-      --card: rgba(30, 39, 73, 0.82);
-      --card-hover: rgba(41, 53, 98, 0.95);
-      --accent: #38bdf8;
-      --accent2: #a855f7;
-      --gold: #facc15;
+      --bg: #fdf6e4;
+      --surface: #fffdf7;
+      --ink: #171717;
+      --muted: #57534e;
+      --accent: #f4a236;
+      --accent-dark: #d98218;
       --green: #22c55e;
-      --red: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.22);
+      --green-soft: #dcfce7;
+      --gold: #facc15;
+      --gold-soft: #fef9c3;
+      --border: 2.5px solid #171717;
+      --shadow: 0 5px 0 #171717;
+      --shadow-sm: 0 3px 0 #171717;
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.22), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.20), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.14), transparent 40%),
-        linear-gradient(160deg, var(--bg1), var(--bg2));
-      padding: 16px;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(23, 23, 23, 0.14) 1.35px, transparent 1.35px);
+      background-size: 18px 18px;
+      padding: 0 14px 32px;
       overflow-x: hidden;
     }
 
-    .wrap { max-width: 920px; margin: 0 auto; position: relative; z-index: 2; }
+    /* شريط علوي مشابه للصورة */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: var(--border);
+      margin: 0 -14px 18px;
+      padding: 12px 18px;
+    }
+    .topbar-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 18px;
+      cursor: pointer;
+    }
 
-    .header {
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* بطاقة البداية المستوحاة من الصورة */
+    .hero-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
       text-align: center;
       margin-bottom: 18px;
-      padding: 14px 12px;
     }
-    .header h1 {
-      margin: 0 0 6px;
+    .hero-card h1 {
+      margin: 0 0 8px;
       font-size: 30px;
       font-weight: 900;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #4ade80);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+      color: var(--ink);
     }
-    .header p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hero-card p {
+      margin: 0 auto 16px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
 
     /* شبكة المربعات (الكاتيجوريز) */
     .cats-grid {
@@ -62,79 +135,69 @@
 
     .cat-card {
       position: relative;
-      background: var(--card);
-      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border: var(--border);
       border-radius: 20px;
-      padding: 18px 12px 16px;
+      padding: 20px 12px 16px;
       text-align: center;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 165px;
-    }
-
-    .cat-card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: radial-gradient(circle, var(--glow, rgba(56,189,248,0.28)) 0%, transparent 65%);
-      opacity: 0.55;
-      pointer-events: none;
+      min-height: 168px;
     }
 
     .cat-card::after {
       content: attr(data-bg);
       position: absolute;
-      font-size: 76px;
+      font-size: 74px;
       opacity: 0.08;
       bottom: -14px;
       left: -10px;
-      transform: rotate(-18deg);
+      transform: rotate(-16deg);
       pointer-events: none;
     }
 
     .cat-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      background: var(--card-hover);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transform: translateY(-3px);
+      background: #fff9eb;
+    }
+    .cat-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--ink);
     }
 
     .cat-card.is-locked {
-      border-color: rgba(250, 204, 21, 0.35);
-    }
-    .cat-card.is-locked:hover {
-      border-color: var(--gold);
+      background: #fefcf3;
     }
 
     .cat-icon {
       position: relative;
       z-index: 1;
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 32px;
       margin-bottom: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      background: var(--bg);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
     .cat-title {
       position: relative;
       z-index: 1;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       line-height: 1.4;
-      color: var(--text);
+      color: var(--ink);
     }
 
     .badge {
@@ -143,56 +206,76 @@
       right: 10px;
       z-index: 2;
       font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
+      font-weight: 900;
+      padding: 2px 9px;
       border-radius: 999px;
+      border: 2px solid var(--ink);
     }
-    .badge.free { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
-    .badge.lock { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250,204,21,0.4); }
+    .badge.free { background: var(--green-soft); color: #14532d; }
+    .badge.lock { background: var(--gold-soft); color: #713f12; }
 
     /* كرت تفعيل الكود */
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: var(--border);
       border-radius: 20px;
+      box-shadow: var(--shadow);
       padding: 16px;
       margin-bottom: 16px;
-      backdrop-filter: blur(8px);
     }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     input {
-      background: rgba(11, 16, 38, 0.85);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: 14px;
       padding: 11px 14px;
       font-size: 15px;
+      font-weight: 700;
       flex: 1;
       min-width: 180px;
       outline: none;
+      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.06);
     }
-    input:focus { border-color: var(--accent); }
+    input:focus {
+      background: #ffffff;
+    }
 
     button {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
+      border: var(--border);
+      border-radius: 14px;
+      padding: 11px 18px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
-      color: #062133;
-      background: linear-gradient(135deg, #38bdf8, #4ade80);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      color: var(--ink);
+      background: var(--accent);
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
-    button:active { transform: scale(0.97); }
+    button:hover {
+      background: var(--accent-dark);
+    }
+    button:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
     button.sec {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    button.sec:hover {
+      background: var(--bg);
     }
     button.gold {
-      background: linear-gradient(135deg, #facc15, #f59e0b);
-      color: #1f1600;
+      background: var(--gold);
+      color: var(--ink);
     }
 
     /* صفحة اللعب + رسومات خلفية هادئة */
@@ -207,8 +290,7 @@
     .deco-item {
       position: absolute;
       font-size: 64px;
-      opacity: 0.06;
-      filter: blur(0.4px);
+      opacity: 0.07;
       animation: floaty 8s ease-in-out infinite alternate;
     }
     @keyframes floaty {
@@ -229,28 +311,30 @@
       align-items: center;
       gap: 12px;
     }
-    .game-title-box .cat-icon { margin: 0; width: 54px; height: 54px; font-size: 28px; }
-    .game-title-box h2 { margin: 0; font-size: 20px; }
+    .game-title-box .cat-icon { margin: 0; width: 56px; height: 56px; font-size: 28px; }
+    .game-title-box h2 { margin: 0; font-size: 20px; font-weight: 900; }
+
     .stats {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .stat-pill {
-      background: rgba(11, 16, 38, 0.7);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
     }
     .msg {
       min-height: 24px;
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 10px;
       font-size: 15px;
-      color: #fde047;
+      color: #92400e;
     }
 
     .slots-grid {
@@ -259,41 +343,66 @@
       gap: 10px;
     }
     .slot {
-      background: rgba(11, 16, 38, 0.78);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
       border-radius: 14px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 15px;
-      transition: all 0.25s ease;
+      font-weight: 800;
+      transition: all 0.2s ease;
     }
     .slot.revealed {
-      background: rgba(34, 197, 94, 0.16);
-      border-color: rgba(74, 222, 128, 0.55);
+      background: var(--green-soft);
     }
     .slot .num {
       font-weight: 900;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
+      color: var(--ink);
+      background: var(--accent);
+      border: 2px solid var(--ink);
       padding: 2px 9px;
       border-radius: 8px;
     }
     .slot.locked strong { color: var(--muted); letter-spacing: 2px; }
-    .muted { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 13px; font-weight: 700; margin: 0 0 10px; }
+
+    code {
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-weight: 800;
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">👑 توب تن أرينا</div>
+      <div class="top-actions">
+        <button class="icon-btn" title="القوائم" onclick="goMenu()">☰</button>
+        <button class="icon-btn" title="تفعيل الكود" onclick="document.getElementById('codeInput').focus()">🔑</button>
+      </div>
+    </div>
+  </header>
 
   <div class="game-bg-deco" id="bgDeco"></div>
 
   <div class="wrap">
     <!-- الصفحة الرئيسية: مربعات الكاتيجوريز -->
     <div id="menuView">
-      <div class="header">
-        <h1>توب تن التحدي</h1>
-        <p>اختر مربع التحدي وابدأ تخمين أشهر 10 إجابات!</p>
+      <div class="hero-card">
+        <h1>أفضل لعبة تحدي توب تن!</h1>
+        <p>تحدَّ عائلتك وأصدقاءك في حلبة توب تن.. اختر الفئة وخمّن أشهر 10 إجابات وفز باللقب.</p>
+        <div class="hero-cta-row">
+          <button onclick="openPack(0)">▶ العب الآن</button>
+          <button class="sec" onclick="document.getElementById('catsGrid').scrollIntoView({ behavior: 'smooth' })">استعراض الفئات</button>
+        </div>
       </div>
 
       <div class="cats-grid" id="catsGrid"></div>
@@ -376,7 +485,6 @@
         const open = isUnlocked(p);
         const card = document.createElement('div');
         card.className = 'cat-card' + (open ? '' : ' is-locked');
-        card.style.setProperty('--glow', p.glow);
         card.setAttribute('data-bg', p.deco);
         card.innerHTML = `
           <span class="badge ${open ? 'free' : 'lock'}">${open ? 'مفتوح' : '🔒 مقفل'}</span>
@@ -397,8 +505,8 @@
     function renderBgDeco(pack){
       const deco = document.getElementById('bgDeco');
       const positions = [
-        { top:'8%', left:'6%', delay:'0s' },
-        { top:'18%', right:'8%', delay:'1s' },
+        { top:'12%', left:'6%', delay:'0s' },
+        { top:'20%', right:'8%', delay:'1s' },
         { top:'52%', left:'4%', delay:'2s' },
         { top:'68%', right:'6%', delay:'0.5s' },
         { bottom:'8%', left:'28%', delay:'1.5s' },
